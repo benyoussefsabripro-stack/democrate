@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>Parti D&#233;mocrate &#8212; Los Santos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* =====================================================================
+   RESET & VARIABLES
+===================================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-deep:#0a1f44;--blue-main:#0057b8;--blue-light:#1a80e6;--blue-pale:#e8f2fc;
+  --red-main:#b22234;--gold:#c9a227;--white:#fff;--off:#f4f6f9;
+  --g-light:#e2e8f0;--g-mid:#94a3b8;--g-dark:#334155;--t-dark:#0f172a;--t-body:#1e293b;
+  --fs:'Playfair Display',Georgia,serif;--ss:'Source Sans 3',sans-serif;
+  --sh-sm:0 2px 8px rgba(0,0,0,.08);--sh-md:0 8px 30px rgba(0,0,0,.12);--sh-lg:0 20px 60px rgba(0,0,0,.18);
+  --r-sm:6px;--r-md:12px;--r-lg:20px;--tr:all .3s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--ss);color:var(--t-body);background:var(--white);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* =====================================================================
+   PAGES SYSTEM
+===================================================================== */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* =====================================================================
+   LAYOUT
+===================================================================== */
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.section{padding:clamp(3rem,8vw,6rem) 0}
+.s-light{background:var(--off)}
+.s-dark{background:var(--blue-deep);color:var(--white)}
+.s-head{text-align:center;margin-bottom:clamp(2rem,5vw,4rem)}
+.s-label{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--blue-main);background:var(--blue-pale);padding:.35rem 1rem;border-radius:100px;margin-bottom:.75rem}
+.s-label.lt{color:var(--gold);background:rgba(201,162,39,.15)}
+.s-title{font-family:var(--fs);font-size:clamp(1.7rem,5vw,3rem);font-weight:900;color:var(--t-dark);line-height:1.15;margin-bottom:.6rem}
+.s-title.lt{color:var(--white)}
+.s-sub{font-size:clamp(.95rem,2vw,1.1rem);color:var(--g-dark);max-width:540px;margin:0 auto}
+.s-sub.lt{color:rgba(255,255,255,.7)}
+
+/* =====================================================================
+   BUTTONS
+===================================================================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--ss);font-weight:700;font-size:.875rem;letter-spacing:.04em;text-transform:uppercase;padding:.75rem 1.5rem;border-radius:var(--r-sm);border:2px solid transparent;cursor:pointer;transition:var(--tr);white-space:nowrap;text-align:center}
+.btn-primary{background:var(--blue-main);color:var(--white);border-color:var(--blue-main)}
+.btn-primary:hover{background:var(--blue-light);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--white);border-color:rgba(255,255,255,.6)}
+.btn-outline:hover{background:rgba(255,255,255,.1);border-color:var(--white)}
+.btn-red{background:var(--red-main);color:var(--white);border-color:var(--red-main)}
+.btn-red:hover{background:#c8293d}
+.btn-lg{padding:1rem 2rem;font-size:1rem}
+.btn-full{width:100%}
+
+/* =====================================================================
+   NAVBAR
+===================================================================== */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:transparent;transition:background .4s,box-shadow .4s}
+#navbar.scrolled,#navbar.solid{background:var(--blue-deep);box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.nav-wrap{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem);display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{display:flex;align-items:center;gap:.6rem;cursor:pointer}
+.logo-star{font-size:1.4rem;color:var(--gold)}
+.logo-txt{display:flex;flex-direction:column;line-height:1.2}
+.logo-name{font-family:var(--fs);font-weight:700;font-size:1rem;color:var(--white)}
+.logo-sub{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.nav-menu{display:flex;align-items:center;gap:.15rem}
+.nav-a{font-size:.82rem;font-weight:600;letter-spacing:.03em;color:rgba(255,255,255,.85);padding:.45rem .8rem;border-radius:var(--r-sm);cursor:pointer;transition:var(--tr);border:none;background:none;font-family:var(--ss)}
+.nav-a:hover,.nav-a.active-page{color:var(--white);background:rgba(255,255,255,.12)}
+.nav-join{background:var(--red-main)!important;color:var(--white)!important;padding:.45rem 1.1rem!important}
+.nav-join:hover{background:#c8293d!important}
+.nav-admin-btn{background:rgba(201,162,39,.15);color:var(--gold)!important;border:1px solid rgba(201,162,39,.4);cursor:pointer;font-family:var(--ss);font-size:.82rem;font-weight:600;border-radius:var(--r-sm);padding:.45rem .8rem;transition:var(--tr)}
+.nav-admin-btn:hover{background:rgba(201,162,39,.3)}
+.nav-admin-btn.logged-in{background:rgba(34,197,94,.2)!important;color:#86efac!important;border-color:rgba(34,197,94,.5)!important}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.4rem;z-index:1100}
+.burger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px;transition:var(--tr)}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* Mobile menu */
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:var(--blue-deep);z-index:999;padding:1rem;border-top:1px solid rgba(255,255,255,.1);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.mobile-menu.open{display:flex;flex-direction:column;gap:.25rem}
+.mobile-menu .nav-a{padding:.75rem 1rem;border-radius:var(--r-sm);display:block;text-align:left}
+
+/* =====================================================================
+   TICKER
+===================================================================== */
+.ticker{background:var(--red-main);overflow:hidden;padding:.6rem 0}
+.ticker-in{display:flex;gap:2.5rem;width:max-content;animation:tick 30s linear infinite;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--white)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* =====================================================================
+   PAGE: ACCUEIL — HERO
+===================================================================== */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(178,34,52,.25) 0%,transparent 60%),linear-gradient(160deg,#0a1f44 0%,#0d2a60 40%,#0a1f44 100%)}
+.hero-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 8% 18%,rgba(255,255,255,.6) 0%,transparent 100%),radial-gradient(1px 1px at 28% 58%,rgba(255,255,255,.4) 0%,transparent 100%),radial-gradient(1px 1px at 52% 12%,rgba(255,255,255,.5) 0%,transparent 100%),radial-gradient(2px 2px at 78% 38%,rgba(201,162,39,.5) 0%,transparent 100%),radial-gradient(1px 1px at 90% 70%,rgba(255,255,255,.3) 0%,transparent 100%)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--blue-main) 33.3%,var(--white) 33.3% 66.6%,var(--red-main) 66.6%)}
+.hero-body{position:relative;z-index:2;width:100%;max-width:760px;margin:0 auto;padding:90px clamp(1rem,4vw,2rem) 3rem;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,162,39,.4);padding:.4rem 1.1rem;border-radius:100px;margin-bottom:1.5rem}
+.hero-title{font-family:var(--fs);font-weight:900;font-size:clamp(2.5rem,9vw,6rem);line-height:1.05;color:var(--white);margin-bottom:1.25rem}
+.hero-title span{display:block}
+.hero-title .gold{color:var(--gold)}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,.8);margin-bottom:2rem;line-height:1.7}
+.hero-btns{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:clamp(1rem,4vw,2.5rem);flex-wrap:wrap}
+.hstat{text-align:center;min-width:80px}
+.hstat .num{display:block;font-family:var(--fs);font-size:clamp(2.2rem,5vw,3rem);font-weight:900;color:var(--white);line-height:1;font-variant-numeric:normal;font-feature-settings:normal}
+.hstat .lbl{display:block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.4rem;white-space:nowrap}
+.hstat-div{width:1px;height:36px;background:rgba(255,255,255,.18);flex-shrink:0}
+.hero-scroll{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);text-align:center;color:rgba(255,255,255,.45);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.scroll-arr{width:20px;height:20px;border-right:2px solid rgba(255,255,255,.4);border-bottom:2px solid rgba(255,255,255,.4);transform:rotate(45deg);margin:.4rem auto 0;animation:bounce 1.5s infinite}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(5px)}}
+
+/* PRESIDENT MSG */
+.pres-section{background:var(--white);padding:clamp(3rem,6vw,5rem) 0;border-bottom:1px solid var(--g-light)}
+.pres-layout{display:flex;gap:clamp(2rem,5vw,4rem);align-items:flex-start;flex-wrap:wrap}
+.pres-photo-wrap{flex-shrink:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pres-photo{width:clamp(110px,18vw,150px);height:clamp(110px,18vw,150px);border-radius:50%;overflow:hidden;border:4px solid var(--blue-main);box-shadow:0 0 0 3px var(--blue-pale);margin-bottom:.6rem;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a3a6b,#0057b8);flex-shrink:0}
+.pres-photo img{width:100%;height:100%;object-fit:cover}
+.pres-initials{font-family:var(--fs);font-size:clamp(2rem,5vw,3rem);font-weight:900;color:var(--white)}
+.pres-badge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-main);background:var(--blue-pale);padding:.3rem .8rem;border-radius:100px}
+.pres-quote{font-family:var(--fs);font-size:clamp(1.1rem,2.5vw,1.6rem);font-style:italic;line-height:1.55;color:var(--t-dark);border-left:4px solid var(--gold);padding-left:1.25rem;margin:1rem 0 1.25rem}
+.pres-sig strong{display:block;font-size:1rem;font-weight:700;color:var(--blue-deep)}
+.pres-sig span{font-size:.85rem;color:var(--g-dark)}
+
+/* NEWS PREVIEW */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.news-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);padding:1.5rem;transition:var(--tr);cursor:pointer}
+.news-card:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.news-card.feat{border-left:4px solid var(--gold)}
+.news-tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .7rem;border-radius:100px;margin-bottom:.6rem;background:rgba(0,87,184,.3);color:#93c5fd}
+.news-date{font-size:.75rem;color:rgba(255,255,255,.4);margin-bottom:.4rem}
+.news-title{font-family:var(--fs);font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:.5rem;line-height:1.4}
+.news-excerpt{font-size:.875rem;color:rgba(255,255,255,.6);line-height:1.6}
+.news-more{font-size:.8rem;font-weight:700;color:var(--gold);margin-top:.75rem;display:inline-block}
+.see-all-wrap{text-align:center;margin-top:2.5rem}
+
+/* =====================================================================
+   PAGE: LE PARTI
+===================================================================== */
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-bottom:3rem}
+.story-block{background:var(--white);padding:2rem;border-radius:var(--r-md);box-shadow:var(--sh-sm);border-top:4px solid var(--blue-main)}
+.story-block h3{font-family:var(--fs);font-size:1.3rem;margin-bottom:.75rem;color:var(--t-dark)}
+.story-block p{color:var(--g-dark);line-height:1.8;font-size:.95rem}
+.valeurs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem}
+.val-card{background:var(--white);padding:1.75rem 1.25rem;border-radius:var(--r-md);text-align:center;box-shadow:var(--sh-sm);transition:var(--tr);border-bottom:3px solid transparent}
+.val-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md);border-bottom-color:var(--blue-main)}
+.val-icon{font-size:2.2rem;margin-bottom:.75rem}
+.val-card h4{font-family:var(--fs);font-size:1rem;font-weight:700;color:var(--t-dark);margin-bottom:.4rem}
+.val-card p{font-size:.85rem;color:var(--g-dark);line-height:1.6}
+
+/* =====================================================================
+   PAGE: PROGRAMME
+===================================================================== */
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.prog-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);padding:1.75rem;transition:var(--tr);position:relative;overflow:hidden}
+.prog-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.prog-card:nth-child(1)::before{background:var(--red-main)}
+.prog-card:nth-child(2)::before{background:var(--blue-light)}
+.prog-card:nth-child(3)::before{background:var(--gold)}
+.prog-card:nth-child(4)::before{background:#22c55e}
+.prog-card:nth-child(5)::before{background:#a855f7}
+.prog-card:nth-child(6)::before{background:#14b8a6}
+.prog-card:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.prog-num{font-size:.68rem;font-weight:700;letter-spacing:.15em;color:rgba(255,255,255,.3);margin-bottom:.6rem}
+.prog-icon{font-size:1.8rem;margin-bottom:.6rem}
+.prog-card h3{font-family:var(--fs);font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:.75rem}
+.prog-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.prog-list li{font-size:.855rem;color:rgba(255,255,255,.72);padding-left:1.1rem;position:relative;line-height:1.5}
+.prog-list li::before{content:'›';position:absolute;left:0;color:var(--gold);font-weight:700}
+.empty-hint{color:rgba(255,255,255,.3);font-style:italic;font-size:.85rem}
+
+/* =====================================================================
+   PAGE: EQUIPE
+===================================================================== */
+.team-cat{font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--blue-main);border-bottom:2px solid var(--g-light);padding-bottom:.6rem;margin-bottom:1.5rem;margin-top:2.5rem}
+.team-cat:first-of-type{margin-top:0}
+.team-grid{display:grid;gap:1.25rem}
+.team-feat{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.team-reg{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.member-card{background:var(--white);border-radius:var(--r-md);padding:1.5rem;text-align:center;box-shadow:var(--sh-sm);transition:var(--tr);border:1px solid var(--g-light)}
+.member-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.member-card.feat{border-top:4px solid var(--blue-main)}
+.member-photo{width:90px;height:90px;border-radius:50%;overflow:hidden;margin:0 auto .75rem;border:3px solid var(--g-light);display:flex;align-items:center;justify-content:center}
+.member-card.feat .member-photo{width:110px;height:110px;border-color:var(--blue-main)}
+.photo-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-size:1.6rem;font-weight:900;color:var(--white)}
+.member-card.feat .photo-ph{font-size:2rem}
+.m-status{display:inline-flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.22rem .65rem;border-radius:100px;margin-bottom:.4rem}
+.m-status.actif{background:#dcfce7;color:#16a34a}
+.m-status.actif::before{content:'';width:5px;height:5px;border-radius:50%;background:#16a34a;display:inline-block}
+.m-status.inactif{background:#f1f5f9;color:#94a3b8}
+.m-status.inactif::before{content:'';width:5px;height:5px;border-radius:50%;background:#94a3b8;display:inline-block}
+.m-badge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .7rem;border-radius:100px;margin-bottom:.6rem;background:var(--blue-pale);color:var(--blue-main)}
+.m-badge.vp{background:#fee2e2;color:var(--red-main)}
+.m-badge.cons{background:#f0fdf4;color:#16a34a}
+.m-badge.memb{background:#f5f3ff;color:#7c3aed}
+.m-name{font-family:var(--fs);font-size:1.1rem;font-weight:700;color:var(--t-dark);margin-bottom:.2rem}
+.m-role{font-size:.75rem;font-weight:600;color:var(--blue-main);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+.m-date{font-size:.72rem;color:var(--g-mid);margin-bottom:.6rem}
+.m-date span{font-weight:600;color:var(--g-dark)}
+.m-bio{font-size:.855rem;color:var(--g-dark);line-height:1.6}
+.m-exp{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;margin-top:.75rem}
+.exp-tag{font-size:.65rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.22rem .55rem;border-radius:100px;background:var(--blue-pale);color:var(--blue-main)}
+.exp-tag.sec{background:#fef2f2;color:#dc2626}
+.exp-tag.jus{background:#fffbeb;color:#d97706}
+.exp-tag.eco{background:#f0fdf4;color:#16a34a}
+.exp-tag.soc{background:#fdf4ff;color:#9333ea}
+.exp-tag.san{background:#fff1f2;color:#e11d48}
+.exp-tag.com{background:#eff6ff;color:#2563eb}
+.exp-tag.jur{background:#fef3c7;color:#b45309}
+.empty-dark{color:var(--g-mid);font-style:italic;font-size:.85rem}
+
+/* =====================================================================
+   PAGE: ACTUALITES
+===================================================================== */
+.actu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.actu-feat{grid-column:1/-1}
+
+/* =====================================================================
+   PAGE: PROPOSITIONS
+===================================================================== */
+.props-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:2rem}
+@media(min-width:600px){.props-stats{grid-template-columns:repeat(4,1fr)}}
+.pstat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:1.25rem;text-align:center}
+.pstat-n{font-family:var(--fs);font-size:2.2rem;font-weight:900;color:var(--white);line-height:1}
+.pstat-l{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:.35rem}
+.filters{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.fbtn{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.45rem 1.1rem;border-radius:100px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.6);cursor:pointer;transition:var(--tr);font-family:var(--ss)}
+.fbtn:hover{border-color:rgba(255,255,255,.5);color:var(--white)}
+.fbtn.on{background:var(--white);color:var(--blue-deep);border-color:var(--white)}
+.props-list{display:flex;flex-direction:column;gap:1rem}
+.prop-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);padding:1.5rem;transition:var(--tr)}
+.prop-card:hover{background:rgba(255,255,255,.1)}
+.prop-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem}
+.prop-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.prop-cat{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .7rem;border-radius:100px;background:rgba(0,87,184,.3);color:#93c5fd}
+.prop-date{font-size:.75rem;color:rgba(255,255,255,.4)}
+.prop-status{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.35rem .85rem;border-radius:100px;white-space:nowrap;flex-shrink:0}
+.prop-status.approuvee{background:rgba(34,197,94,.2);color:#86efac;border:1px solid rgba(34,197,94,.3)}
+.prop-status.en-cours{background:rgba(251,191,36,.2);color:#fde68a;border:1px solid rgba(251,191,36,.3)}
+.prop-status.rejetee{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
+.prop-status.en-attente{background:rgba(148,163,184,.2);color:#cbd5e1;border:1px solid rgba(148,163,184,.3)}
+.prop-title{font-family:var(--fs);font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:.5rem;line-height:1.4}
+.prop-text{font-size:.875rem;color:rgba(255,255,255,.62);line-height:1.7}
+.prop-empty{text-align:center;color:rgba(255,255,255,.3);font-style:italic;padding:3rem 1rem}
+.cit-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg);padding:clamp(1.5rem,4vw,3rem);margin-top:2.5rem;text-align:center}
+.cit-box h3{font-family:var(--fs);font-size:clamp(1.3rem,3vw,1.6rem);color:var(--white);margin-bottom:.6rem}
+.cit-box p{color:rgba(255,255,255,.6);margin-bottom:1.5rem;font-size:.95rem}
+.cit-form{max-width:580px;margin:0 auto;text-align:left}
+.cit-form label{color:rgba(255,255,255,.8)}
+.cit-form input,.cit-form textarea,.cit-form select{background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.2);color:var(--white)}
+.cit-form input::placeholder,.cit-form textarea::placeholder{color:rgba(255,255,255,.35)}
+.cit-form input:focus,.cit-form textarea:focus,.cit-form select:focus{background:rgba(255,255,255,.14);border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.15)}
+.cit-form select option{background:var(--blue-deep)}
+
+/* =====================================================================
+   PAGE: REJOINDRE
+===================================================================== */
+.join-layout{display:grid;grid-template-columns:1fr;gap:2.5rem}
+@media(min-width:768px){.join-layout{grid-template-columns:1fr 1.2fr;gap:4rem}}
+.join-info .s-title{text-align:left}
+.join-desc{color:rgba(255,255,255,.75);font-size:1rem;line-height:1.8;margin-bottom:1.75rem}
+.join-perks{display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.75rem}
+.perk{display:flex;align-items:center;gap:.65rem;color:rgba(255,255,255,.85);font-size:.9rem}
+.perk-icon{width:20px;height:20px;background:var(--blue-main);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;color:var(--white);flex-shrink:0}
+.join-form-box{background:var(--white);border-radius:var(--r-lg);padding:clamp(1.5rem,4vw,2.5rem);box-shadow:var(--sh-lg)}
+.form-head{margin-bottom:1.5rem;border-bottom:2px solid var(--g-light);padding-bottom:1rem}
+.form-head h3{font-family:var(--fs);font-size:1.4rem;color:var(--t-dark);margin-bottom:.2rem}
+.form-head p{font-size:.875rem;color:var(--g-mid)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:480px){.form-row{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1.1rem}
+.fg label{font-size:.82rem;font-weight:600;color:var(--g-dark)}
+.fg input,.fg select,.fg textarea{font-family:var(--ss);font-size:.9rem;color:var(--t-body);background:var(--off);border:1.5px solid var(--g-light);border-radius:var(--r-sm);padding:.65rem .9rem;outline:none;transition:var(--tr);width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue-main);background:var(--white);box-shadow:0 0 0 3px rgba(0,87,184,.1)}
+.fg textarea{resize:vertical;min-height:110px}
+.chk-label{display:flex;align-items:flex-start;gap:.65rem;cursor:pointer;font-size:.85rem;color:var(--g-dark);line-height:1.5}
+.chk-label input{width:17px;height:17px;flex-shrink:0;margin-top:2px;accent-color:var(--blue-main)}
+.form-ok{background:var(--white);border-radius:var(--r-lg);padding:3rem 2rem;text-align:center;display:none}
+.ok-icon{width:60px;height:60px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--white);margin:0 auto 1.25rem}
+.form-ok h3{font-family:var(--fs);font-size:1.6rem;color:var(--t-dark);margin-bottom:.6rem}
+.form-ok p{color:var(--g-dark)}
+
+/* =====================================================================
+   PAGE: CONTACT
+===================================================================== */
+.contact-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-bottom:2.5rem}
+.cc{background:var(--white);border-radius:var(--r-md);padding:1.75rem;text-align:center;box-shadow:var(--sh-sm);border-bottom:3px solid var(--blue-main);transition:var(--tr)}
+.cc:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+.cc-icon{font-size:2.2rem;margin-bottom:.75rem}
+.cc h4{font-family:var(--fs);font-size:1rem;color:var(--t-dark);margin-bottom:.4rem}
+.cc p{font-size:.875rem;color:var(--g-dark);line-height:1.6}
+.contact-form-box{background:var(--white);border-radius:var(--r-md);padding:clamp(1.5rem,4vw,2.5rem);box-shadow:var(--sh-sm);max-width:680px;margin:0 auto}
+.contact-form-box h3{font-family:var(--fs);font-size:1.4rem;color:var(--t-dark);margin-bottom:1.25rem}
+
+/* =====================================================================
+   FOOTER
+===================================================================== */
+footer{background:var(--blue-deep);color:var(--white)}
+.ft-top{padding:3rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem}
+.ft-brand .ft-logo{display:flex;align-items:center;gap:.6rem;font-family:var(--fs);font-size:1.1rem;font-weight:700;margin-bottom:.75rem}
+.ft-brand .ft-logo .logo-star{color:var(--gold)}
+.ft-brand p{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:1.25rem}
+.ft-flag{display:flex;height:5px;border-radius:3px;overflow:hidden;width:50px}
+.ft-flag div{flex:1}
+.ft-col h5{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.ft-col button{display:block;font-size:.875rem;color:rgba(255,255,255,.5);margin-bottom:.5rem;transition:var(--tr);background:none;border:none;cursor:pointer;font-family:var(--ss);text-align:left;padding:0}
+.ft-col button:hover{color:var(--white)}
+.ft-bot{padding:1.25rem 0;text-align:center}
+.ft-bot p{font-size:.75rem;color:rgba(255,255,255,.3);line-height:1.7}
+.ft-bot em{color:var(--gold)}
+
+/* =====================================================================
+   REVEAL ANIMATION
+===================================================================== */
+.rev{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.rev.vis{opacity:1;transform:translateY(0)}
+
+/* =====================================================================
+   ADMIN MODAL & PANEL
+===================================================================== */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9000;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:1rem}
+.modal-ov.on{display:flex}
+.admin-login{background:#fff;border-radius:16px;padding:2rem;width:100%;max-width:380px;box-shadow:0 25px 80px rgba(0,0,0,.3);position:relative;animation:mIn .3s ease}
+@keyframes mIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.admin-login h2{font-family:var(--fs);font-size:1.5rem;color:#0f172a;margin-bottom:.3rem}
+.admin-login p{font-size:.875rem;color:#94a3b8;margin-bottom:1.25rem}
+.m-close{position:absolute;top:.75rem;right:.75rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#94a3b8}
+.l-err{display:none;background:#fee2e2;color:#dc2626;font-size:.82rem;padding:.55rem .9rem;border-radius:6px;margin-bottom:.9rem}
+.l-err.on{display:block}
+.admin-panel{display:none;position:fixed;top:72px;right:clamp(.5rem,2vw,1.5rem);width:min(340px,calc(100vw - 1rem));background:#fff;border-radius:16px;box-shadow:0 25px 80px rgba(0,0,0,.25);z-index:8000;overflow:hidden;max-height:calc(100vh - 80px);flex-direction:column}
+.admin-panel.on{display:flex}
+.ap-head{background:#0a1f44;padding:1.1rem 1.25rem;display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.ap-head h3{color:#fff;font-family:var(--fs);font-size:1rem;flex:1}
+.ap-head .badge{font-size:.68rem;color:#c9a227;background:rgba(201,162,39,.2);padding:.18rem .55rem;border-radius:100px}
+.ap-close{background:rgba(255,255,255,.1);border:none;color:#fff;font-size:1rem;cursor:pointer;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ap-tabs{display:flex;border-bottom:2px solid #e2e8f0;flex-shrink:0;background:#fff;overflow-x:auto}
+.ap-tab{flex-shrink:0;padding:.65rem .5rem;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8;background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s;font-family:var(--ss)}
+.ap-tab.on{color:#0057b8;border-bottom-color:#0057b8}
+.ap-body{overflow-y:auto;flex:1;padding:1rem}
+.ap-sec{display:none}
+.ap-sec.on{display:block}
+.afg{background:#f4f6f9;border-radius:10px;padding:.9rem;margin-bottom:.9rem;border:1px solid #e2e8f0}
+.afg-t{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0057b8;margin-bottom:.65rem}
+.af{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.65rem}
+.af:last-child{margin-bottom:0}
+.af label{font-size:.75rem;font-weight:600;color:#334155}
+.af input,.af textarea,.af select{font-family:var(--ss);font-size:.82rem;color:#1e293b;background:#fff;border:1.5px solid #e2e8f0;border-radius:6px;padding:.45rem .65rem;outline:none;width:100%;transition:border-color .2s}
+.af input:focus,.af textarea:focus,.af select:focus{border-color:#0057b8;box-shadow:0 0 0 2px rgba(0,87,184,.1)}
+.af textarea{resize:vertical;min-height:65px}
+.aab{width:100%;padding:.6rem;background:#0057b8;color:#fff;border:none;border-radius:6px;font-family:var(--ss);font-size:.82rem;font-weight:700;cursor:pointer;margin-top:.4rem;transition:background .2s}
+.aab:hover{background:#1a80e6}
+.aab.ok{background:#22c55e}
+.apr{display:flex;align-items:center;gap:.9rem;margin-bottom:.65rem}
+.aprev{width:50px;height:50px;border-radius:50%;overflow:hidden;border:2px solid #e2e8f0;display:flex;align-items:center;justify-content:center;background:#e2e8f0;font-size:.65rem;color:#94a3b8;text-align:center;flex-shrink:0}
+.aprev img{width:100%;height:100%;object-fit:cover}
+.alb{width:100%;padding:.6rem;background:#fee2e2;color:#dc2626;border:none;border-radius:6px;font-family:var(--ss);font-size:.82rem;font-weight:700;cursor:pointer;margin-top:.9rem}
+.alb:hover{background:#fecaca}
+.a-toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(100px);background:#0a1f44;color:#fff;padding:.65rem 1.25rem;border-radius:100px;font-size:.82rem;font-weight:600;z-index:9999;transition:transform .3s ease;white-space:nowrap;border-left:3px solid #c9a227;pointer-events:none;max-width:calc(100vw - 2rem);text-overflow:ellipsis;overflow:hidden}
+.a-toast.show{transform:translateX(-50%) translateY(0)}
+
+/* =====================================================================
+   PAGE HERO INNER (non-accueil)
+===================================================================== */
+.page-hero{background:var(--blue-deep);padding:clamp(5rem,10vw,7rem) 0 clamp(2rem,4vw,3rem);text-align:center;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 50% 120%,rgba(178,34,52,.2),transparent)}
+.page-hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue-main) 33.3%,var(--white) 33.3% 66.6%,var(--red-main) 66.6%)}
+.page-hero-badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,162,39,.35);padding:.35rem 1rem;border-radius:100px;margin-bottom:1rem}
+.page-hero h1{font-family:var(--fs);font-size:clamp(1.8rem,6vw,3.5rem);font-weight:900;color:var(--white);margin-bottom:.75rem}
+.page-hero p{font-size:clamp(.9rem,2vw,1.1rem);color:rgba(255,255,255,.7);max-width:500px;margin:0 auto}
+
+/* =====================================================================
+   RESPONSIVE FINAL
+===================================================================== */
+@media(max-width:1024px){
+  .prog-grid{grid-template-columns:repeat(2,1fr)}
+  .valeurs-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-cards{grid-template-columns:repeat(2,1fr)}
+  .ft-grid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:768px){
+  /* NAV */
+  .nav-menu{display:none}
+  .burger{display:flex}
+  /* HERO — centrage total */
+  .hero{min-height:100svh;min-height:100vh}
+  .hero-body{
+    padding-top:90px;
+    padding-left:1.25rem;
+    padding-right:1.25rem;
+    padding-bottom:2.5rem;
+    width:100%;
+    max-width:100%;
+    text-align:center;
+  }
+  .hero-badge{margin-bottom:1.25rem}
+  .hero-title{font-size:clamp(2rem,11vw,3.2rem);margin-bottom:1rem}
+  .hero-sub{font-size:1rem;margin-bottom:1.5rem}
+  .hero-btns{
+    flex-direction:column;
+    align-items:center;
+    width:100%;
+    gap:.75rem;
+    margin-bottom:2rem;
+  }
+  .hero-btns .btn{width:100%;max-width:100%;justify-content:center}
+  .hero-stats{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:1.5rem;
+    flex-wrap:nowrap;
+  }
+  .hstat-div{display:none}
+  .hstat .num{font-size:2rem}
+  .hstat .lbl{font-size:.65rem}
+  .hero-scroll{display:none}
+  /* PRESIDENT */
+  .pres-layout{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:1.5rem;
+  }
+  .pres-photo-wrap{width:100%;display:flex;flex-direction:column;align-items:center}
+  .pres-photo{margin-left:auto;margin-right:auto}
+  .pres-quote{
+    border-left:none;
+    padding-left:0;
+    border-top:4px solid var(--gold);
+    padding-top:1rem;
+    text-align:left;
+  }
+  /* GRIDS */
+  .prog-grid{grid-template-columns:1fr}
+  .valeurs-grid{grid-template-columns:repeat(2,1fr)}
+  .story-grid{grid-template-columns:1fr}
+  .team-feat{grid-template-columns:1fr}
+  .team-reg{grid-template-columns:1fr 1fr}
+  .news-grid,.actu-grid{grid-template-columns:1fr}
+  .actu-feat{grid-column:auto}
+  .contact-cards{grid-template-columns:1fr 1fr}
+  .props-stats{grid-template-columns:repeat(2,1fr)}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:1.5rem}
+  /* PAGE HERO */
+  .page-hero{padding-top:5.5rem;padding-bottom:2rem}
+  .page-hero h1{font-size:clamp(1.6rem,7vw,2.5rem)}
+  /* MISC */
+  .ticker{overflow:hidden}
+  .wrap{padding:0 1rem}
+  .section{padding:3rem 0}
+  .join-layout{grid-template-columns:1fr;gap:2rem}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .adh-form-wrap{max-width:100%}
+  .admin-panel{right:.5rem;left:.5rem;width:auto;top:68px}
+}
+
+@media(max-width:480px){
+  .hero-body{padding-top:80px}
+  .hero-title{font-size:clamp(1.8rem,12vw,2.8rem)}
+  .hero-stats{gap:1rem}
+  .hstat .num{font-size:1.7rem}
+  .hstat .lbl{font-size:.6rem;letter-spacing:.04em}
+  .valeurs-grid{grid-template-columns:1fr}
+  .team-reg{grid-template-columns:1fr}
+  .contact-cards{grid-template-columns:1fr}
+  .props-stats{grid-template-columns:1fr 1fr}
+  .ft-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .page-hero h1{font-size:1.5rem}
+  .mcard-row{grid-template-columns:1fr}
+  .form-actions{flex-direction:column}
+  .pres-photo{
+    width:120px!important;
+    height:120px!important;
+  }
+  .pres-photo{
+    width:120px!important;
+    height:120px!important;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .admin-panel{right:.25rem;left:.25rem}
+  .join-form-box{padding:1.25rem}
+  .adh-form-box{padding:1.25rem}
+  .login-box{padding:1.5rem}
+}
+
+/* =====================================================================
+   SYSTEME ADHERENTS - V2
+===================================================================== */
+/* Steps */
+.steps{display:flex;gap:0;justify-content:center;margin-bottom:3rem;flex-wrap:wrap}
+.step{display:flex;flex-direction:column;align-items:center;gap:.6rem;flex:1;max-width:200px;position:relative;padding:0 .5rem}
+.step:not(:last-child)::after{content:'';position:absolute;top:22px;right:0;width:100%;height:2px;background:rgba(255,255,255,.15);z-index:0;transform:translateX(50%)}
+.step-num{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-size:1.1rem;font-weight:900;color:rgba(255,255,255,.5);position:relative;z-index:1;transition:var(--tr)}
+.step.done .step-num{background:var(--gold);border-color:var(--gold);color:var(--blue-deep)}
+.step.active .step-num{background:var(--blue-main);border-color:var(--blue-main);color:var(--white);box-shadow:0 0 0 4px rgba(0,87,184,.3)}
+.step-label{font-size:.75rem;font-weight:700;color:rgba(255,255,255,.45);text-align:center;letter-spacing:.04em;text-transform:uppercase}
+.step.active .step-label{color:var(--white)}
+.step.done .step-label{color:var(--gold)}
+
+/* Why join cards */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:3rem}
+.why-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:1.5rem;text-align:center;transition:var(--tr)}
+.why-card:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.why-icon{font-size:2rem;margin-bottom:.75rem}
+.why-card h4{font-family:var(--fs);font-size:1rem;color:var(--white);margin-bottom:.4rem}
+.why-card p{font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6}
+
+/* Adh tabs */
+.adh-tabs{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.adh-tab{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.55rem 1.4rem;border-radius:100px;border:2px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.6);cursor:pointer;transition:var(--tr);font-family:var(--ss)}
+.adh-tab:hover{border-color:rgba(255,255,255,.5);color:var(--white)}
+.adh-tab.on{background:var(--white);color:var(--blue-deep);border-color:var(--white)}
+.adh-panel{display:none}
+.adh-panel.on{display:block}
+
+/* Form box */
+.adh-form-wrap{max-width:680px;margin:0 auto}
+.adh-form-box{background:var(--white);border-radius:var(--r-lg);padding:clamp(1.5rem,4vw,2.5rem);box-shadow:var(--sh-lg)}
+.form-section-title{font-family:var(--fs);font-size:1rem;font-weight:700;color:var(--t-dark);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid var(--g-light);display:flex;align-items:center;gap:.5rem}
+.form-section-title span{font-size:1.1rem}
+
+/* Checkbox grid */
+.checkbox-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin-bottom:1rem}
+.checkbox-item{display:flex;align-items:center;gap:.5rem;padding:.6rem .75rem;border-radius:var(--r-sm);border:1.5px solid var(--g-light);cursor:pointer;transition:var(--tr);background:var(--off)}
+.checkbox-item:hover{border-color:var(--blue-main);background:var(--blue-pale)}
+.checkbox-item.selected{border-color:var(--blue-main);background:var(--blue-pale)}
+.checkbox-item input{accent-color:var(--blue-main);width:15px;height:15px;flex-shrink:0}
+.checkbox-item label{font-size:.82rem;font-weight:600;color:var(--t-dark);cursor:pointer;line-height:1.3}
+
+/* Char counter */
+.char-counter{font-size:.75rem;color:var(--g-mid);text-align:right;margin-top:.25rem}
+.char-counter.warn{color:#f59e0b}
+.char-counter.ok{color:#16a34a}
+
+/* Draft buttons */
+.form-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.5rem}
+.btn-draft{background:var(--off);color:var(--g-dark);border:1.5px solid var(--g-light);font-family:var(--ss);font-size:.82rem;font-weight:700;padding:.65rem 1.25rem;border-radius:var(--r-sm);cursor:pointer;transition:var(--tr)}
+.btn-draft:hover{border-color:var(--blue-main);color:var(--blue-main)}
+.btn-clear{background:transparent;color:var(--g-mid);border:none;font-family:var(--ss);font-size:.82rem;cursor:pointer;padding:.65rem .5rem;transition:var(--tr)}
+.btn-clear:hover{color:var(--red-main)}
+
+/* Draft saved indicator */
+.draft-saved{display:none;font-size:.78rem;color:#16a34a;font-weight:600;align-items:center;gap:.3rem;margin-top:.5rem}
+.draft-saved.show{display:flex}
+
+/* Login box */
+.login-box{background:var(--white);border-radius:var(--r-lg);padding:clamp(1.5rem,4vw,2.5rem);box-shadow:var(--sh-lg);max-width:420px;margin:0 auto}
+.login-box h3{font-family:var(--fs);font-size:1.4rem;color:var(--t-dark);margin-bottom:.25rem}
+.login-box .sub{font-size:.875rem;color:var(--g-mid);margin-bottom:1.5rem;border-bottom:2px solid var(--g-light);padding-bottom:1rem}
+
+/* Carte membre */
+.member-card-page{background:var(--white);border-radius:var(--r-lg);box-shadow:var(--sh-lg);overflow:hidden;max-width:480px;margin:0 auto}
+.mcard-header{background:linear-gradient(135deg,var(--blue-deep),#0d3060);padding:1.5rem;display:flex;align-items:center;gap:1.25rem;position:relative}
+.mcard-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue-main) 33%,var(--white) 33% 66%,var(--red-main) 66%)}
+.mcard-avatar{width:80px;height:80px;border-radius:50%;overflow:hidden;border:3px solid var(--gold);flex-shrink:0;background:linear-gradient(135deg,#1a3a6b,#0057b8);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.mcard-avatar img{width:100%;height:100%;object-fit:cover}
+.mcard-avatar-init{font-family:var(--fs);font-size:1.8rem;font-weight:900;color:var(--white)}
+.mcard-avatar-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;border-radius:50%}
+.mcard-avatar:hover .mcard-avatar-overlay{opacity:1}
+.mcard-avatar-overlay span{font-size:.62rem;font-weight:700;color:var(--white);text-align:center;letter-spacing:.04em;text-transform:uppercase}
+.mcard-info{flex:1}
+.mcard-info h3{font-family:var(--fs);font-size:1.2rem;color:var(--white);margin-bottom:.2rem}
+.mcard-info .mc-role{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.mcard-info .mc-num{font-size:.68rem;color:rgba(255,255,255,.45);margin-top:.35rem;font-family:monospace;letter-spacing:.08em}
+.mcard-body{padding:1.5rem}
+.mc-status{display:inline-flex;align-items:center;gap:.35rem;font-size:.7rem;font-weight:700;padding:.28rem .8rem;border-radius:100px;background:#dcfce7;color:#16a34a;margin-bottom:1.25rem}
+.mc-status::before{content:'';width:5px;height:5px;border-radius:50%;background:#16a34a}
+.mcard-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem}
+.mcard-field label{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g-mid);display:block;margin-bottom:.2rem}
+.mcard-field span{font-size:.9rem;font-weight:600;color:var(--t-dark)}
+.mc-interests{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.25rem}
+.mc-int-tag{font-size:.65rem;font-weight:700;padding:.2rem .55rem;border-radius:100px;background:var(--blue-pale);color:var(--blue-main);letter-spacing:.04em;text-transform:uppercase}
+.mcard-actions{display:flex;gap:.75rem;flex-wrap:wrap;padding-top:1rem;border-top:1px solid var(--g-light)}
+.photo-input{display:none}
+
+/* Help box */
+.help-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-md);padding:1.5rem;margin-top:1.5rem;max-width:680px;margin-left:auto;margin-right:auto}
+.help-box h4{font-family:var(--fs);font-size:1rem;color:var(--white);margin-bottom:.75rem}
+.help-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.6rem;font-size:.875rem;color:rgba(255,255,255,.7)}
+.help-row span:first-child{font-size:1.1rem;flex-shrink:0}
+
+/* Adherents admin list */
+.adh-list-item{display:flex;align-items:center;gap:.75rem;background:var(--white);padding:.75rem 1rem;border-radius:var(--r-sm);border:1px solid var(--g-light);margin-bottom:.5rem}
+.adh-list-avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0;background:linear-gradient(135deg,#1a3a6b,#0057b8);display:flex;align-items:center;justify-content:center;font-family:var(--fs);font-size:.8rem;font-weight:700;color:var(--white)}
+.adh-list-avatar img{width:100%;height:100%;object-fit:cover}
+.adh-list-info{flex:1;min-width:0}
+.adh-list-name{font-size:.88rem;font-weight:700;color:var(--t-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adh-list-meta{font-size:.72rem;color:var(--g-mid)}
+
+@keyframes countPop{0%{transform:scale(1.3)}100%{transform:scale(1)}}
+.count-pop{animation:countPop .3s ease}
+@media(max-width:600px){
+  .step:not(:last-child)::after{display:none}
+  .steps{gap:1rem}
+  .mcard-row{grid-template-columns:1fr}
+  .form-actions{flex-direction:column}
+  .form-actions .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════════ -->
+<header id="navbar" class="solid">
+  <div class="nav-wrap">
+    <div class="nav-logo" onclick="goPage('accueil')">
+      <span class="logo-star">&#9733;</span>
+      <div class="logo-txt">
+        <span class="logo-name">Parti D&#233;mocrate</span>
+        <span class="logo-sub">Los Santos</span>
+      </div>
+    </div>
+    <nav class="nav-menu" id="navMenu">
+      <button class="nav-a active-page" onclick="goPage('accueil')">Accueil</button>
+      <button class="nav-a" onclick="goPage('parti')">Le Parti</button>
+      <button class="nav-a" onclick="goPage('programme')">Programme</button>
+      <button class="nav-a" onclick="goPage('equipe')">L'&#201;quipe</button>
+      <button class="nav-a" onclick="goPage('actualites')">Actualit&#233;s</button>
+      <button class="nav-a" onclick="goPage('propositions')">Propositions</button>
+      <button class="nav-a nav-join" onclick="goPage('rejoindre')">Rejoindre</button>
+      <button class="nav-a" onclick="goPage('contact')">Contact</button>
+      <button class="nav-admin-btn" id="adminNavBtn" onclick="openAdminLogin()">&#x1F512; Admin</button>
+    </nav>
+    <button class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="nav-a" onclick="goPage('accueil');closeMobile()">Accueil</button>
+  <button class="nav-a" onclick="goPage('parti');closeMobile()">Le Parti</button>
+  <button class="nav-a" onclick="goPage('programme');closeMobile()">Programme</button>
+  <button class="nav-a" onclick="goPage('equipe');closeMobile()">L'&#201;quipe</button>
+  <button class="nav-a" onclick="goPage('actualites');closeMobile()">Actualit&#233;s</button>
+  <button class="nav-a" onclick="goPage('propositions');closeMobile()">Propositions</button>
+  <button class="nav-a nav-join" onclick="goPage('rejoindre');closeMobile()">Adh&#233;rents</button>
+  <button class="nav-a" onclick="goPage('contact');closeMobile()">Contact</button>
+  <button class="nav-admin-btn" onclick="openAdminLogin();closeMobile()" style="margin-top:.5rem;text-align:center">&#x1F512; Admin</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: ACCUEIL
+══════════════════════════════════════════════════════════════ -->
+<div class="page active" id="page-accueil">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-stars"></div>
+    <div class="hero-body">
+      <div class="hero-badge">Parti D&#233;mocrate &middot; Los Santos</div>
+      <h1 class="hero-title">
+        <span id="heroLine1">Votre Slogan</span>
+        <span class="gold" id="heroLine2">Ici.</span>
+      </h1>
+      <p class="hero-sub" id="heroSubtitle">&#192; personnaliser depuis le panel Admin.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary btn-lg" onclick="goPage('rejoindre')">&#9733; Rejoindre le Parti</button>
+        <button class="btn btn-outline btn-lg" onclick="goPage('programme')">D&#233;couvrir le Programme</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="num" id="statMembers">0</span><span class="lbl">Membres actifs</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><span class="num" id="statProps">0</span><span class="lbl">Propositions</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><span class="num" id="statYears">0</span><span class="lbl">Ann&#233;es</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll"><span>D&#233;filer</span><div class="scroll-arr"></div></div>
+  </section>
+
+  <div class="ticker"><div class="ticker-in" id="tickerInner">
+    <span>&#9733; PARTI D&#201;MOCRATE LOS SANTOS</span><span>&#8212; REJOIGNEZ LE MOUVEMENT</span>
+    <span>&#9733; PARTI D&#201;MOCRATE LOS SANTOS</span><span>&#8212; REJOIGNEZ LE MOUVEMENT</span>
+  </div></div>
+
+  <section class="pres-section">
+    <div class="wrap">
+      <div class="pres-layout">
+        <div class="pres-photo-wrap">
+          <div class="pres-photo" id="presPhotoWrap"><span class="pres-initials" id="presInitials">?</span></div>
+          <div class="pres-badge">Pr&#233;sident du Parti</div>
+        </div>
+        <div>
+          <div class="s-label">Message du Pr&#233;sident</div>
+          <blockquote class="pres-quote" id="presQuote">&#171; Le message du pr&#233;sident appara&#238;tra ici. &#192; modifier depuis Admin. &#187;</blockquote>
+          <div class="pres-sig"><strong id="presName">Nom du Pr&#233;sident</strong><span id="presTitle">Pr&#233;sident du Parti D&#233;mocrate de Los Santos</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section s-dark">
+    <div class="wrap">
+      <div class="s-head"><div class="s-label lt">Derni&#232;res nouvelles</div><h2 class="s-title lt">Actualit&#233;s</h2></div>
+      <div class="news-grid" id="homeNewsGrid"><div style="color:rgba(255,255,255,.35);font-style:italic;text-align:center;padding:2rem">Les actualit&#233;s appara&#238;tront ici.</div></div>
+      <div class="see-all-wrap"><button class="btn btn-outline" onclick="goPage('actualites')">Voir toutes les actualit&#233;s &#8594;</button></div>
+    </div>
+  </section>
+
+  <section class="section s-light">
+    <div class="wrap" style="text-align:center">
+      <div class="s-label">Engagez-vous</div>
+      <h2 class="s-title" style="margin-bottom:1rem">Rejoignez le Mouvement</h2>
+      <p class="s-sub" style="margin-bottom:2rem">Los Santos a besoin de vous. Chaque citoyen compte.</p>
+      <button class="btn btn-primary btn-lg" onclick="goPage('rejoindre')">&#9733; Devenir membre</button>
+    </div>
+  </section>
+
+  <footer><div class="ft-top"><div class="wrap"><div class="ft-grid">
+    <div class="ft-brand">
+      <div class="ft-logo"><span class="logo-star">&#9733;</span><span>Parti D&#233;mocrate</span></div>
+      <p>Pour le Peuple, Par le Peuple.</p>
+      <div class="ft-flag"><div style="background:var(--blue-main)"></div><div style="background:var(--white)"></div><div style="background:var(--red-main)"></div></div>
+    </div>
+    <div class="ft-col"><h5>Navigation</h5>
+      <button onclick="goPage('accueil')">Accueil</button>
+      <button onclick="goPage('parti')">Le Parti</button>
+      <button onclick="goPage('programme')">Programme</button>
+      <button onclick="goPage('equipe')">L'&#201;quipe</button>
+    </div>
+    <div class="ft-col"><h5>Actions</h5>
+      <button onclick="goPage('propositions')">Propositions</button>
+      <button onclick="goPage('rejoindre')">Rejoindre</button>
+      <button onclick="goPage('contact')">Contact</button>
+    </div>
+  </div></div></div>
+  <div class="ft-bot"><div class="wrap"><p>&#169; 2025 Parti D&#233;mocrate de Los Santos &#8212; GTA RP</p><p><em>"Pour le Peuple, Par le Peuple."</em></p></div></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: LE PARTI
+══════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-parti">
+  <div class="page-hero">
+    <div class="page-hero-badge">Notre identit&#233;</div>
+    <h1>Le Parti D&#233;mocrate</h1>
+    <p>Notre histoire, nos valeurs, notre vision pour Los Santos</p>
+  </div>
+  <section class="section s-light">
+    <div class="wrap">
+      <div class="s-head"><div class="s-label">Notre Histoire</div></div>
+      <div class="story-grid">
+        <div class="story-block rev"><h3 id="story1Title">Origine du Parti</h3><p id="story1Text">&#192; remplir depuis l'Admin.</p></div>
+        <div class="story-block rev"><h3 id="story2Title">Le Parti Aujourd'hui</h3><p id="story2Text">&#192; remplir depuis l'Admin.</p></div>
+      </div>
+      <div class="s-head" style="margin-top:3rem"><div class="s-label">Ce en quoi nous croyons</div><h2 class="s-title">Nos Valeurs</h2></div>
+      <div class="valeurs-grid">
+        <div class="val-card rev"><div class="val-icon">&#9878;</div><h4 id="v1t">Valeur 1</h4><p id="v1d">&#192; remplir</p></div>
+        <div class="val-card rev"><div class="val-icon">&#127963;</div><h4 id="v2t">Valeur 2</h4><p id="v2d">&#192; remplir</p></div>
+        <div class="val-card rev"><div class="val-icon">&#129309;</div><h4 id="v3t">Valeur 3</h4><p id="v3d">&#192; remplir</p></div>
+        <div class="val-card rev"><div class="val-icon">&#128200;</div><h4 id="v4t">Valeur 4</h4><p id="v4d">&#192; remplir</p></div>
+        <div class="val-card rev"><div class="val-icon">&#128226;</div><h4 id="v5t">Valeur 5</h4><p id="v5d">&#192; remplir</p></div>
+        <div class="val-card rev"><div class="val-icon">&#128737;</div><h4 id="v6t">Valeur 6</h4><p id="v6d">&#192; remplir</p></div>
+      </div>
+    </div>
+  </section>
+  <footer><div class="ft-bot"><div class="wrap"><p>&#169; 2025 Parti D&#233;mocrate &#8212; <em>"Pour le Peuple, Par le Peuple."</em></p></div></div></footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: PROGRAMME
+══════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-programme">
+  <div class="page-hero">
+    <div class="page-hero-badge">Nos engagements</div>
+    <h1>Le Programme</h1>
+    <p>Des propositions concr&#232;tes pour transformer Los Santos</p>
+  </div>
+  <section class="section s-dark">
+    <div class="wrap">
+      <div class="prog-grid" id="programmeGrid">
+        <div class="prog-card rev"><div class="prog-num">01</div><div class="prog-icon">&#128680;</div><h3>Pilier 1</h3><ul class="prog-list"><li class="empty-hint">&#192; remplir</li></ul></div>
+        <div class="prog-card rev"><div class="prog-num">02</div><div class="prog-icon">&#9878;</div><h3>Pilier 2</h3><ul class="prog-list"><li class="empty-hint">&#192; remplir</li></ul></div>
+        <div class="prog-card rev"><div class="prog-num">03</div><div class="prog-icon">&#128176;</div><h3>Pilier 3</h3><ul class="prog-list"><li class="empty-hint">&#192; remplir</li></ul></div>
+        <div class="prog-card rev"><div class="prog-num">04</div><div class="prog-icon">&#128188;</div><h3>Pilier 4</h3><ul class="prog-list"><li class="empty-hint">&#192; remplir</li></ul></div>
+        <div class="prog-card rev"><div class="prog-num">05</div><div class="prog-icon">&#127973;</div><h3>Pilier 5</h3><ul class="prog-list"><li class="empty-hint">&#192; remplir</li></ul></div>
+        <div class="prog-card rev"><div class="prog-num">06</div><div class="prog-icon">&#127961;</div><h3>Pilier 6</h3><ul class="prog-list"><li class="empty-hint">&#192; remplir</li></ul></div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem"><button class="btn btn-outline" onclick="goPage('rejoindre')">&#9733; Soutenir ce programme</button></div>
+    </div>
+  </section>
+  <footer><div class="ft-bot"><div class="wrap"><p>&#169; 2025 Parti D&#233;mocrate &#8212; <em>"Pour le Peuple, Par le Peuple."</em></p></div></div></footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: EQUIPE
+══════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-equipe">
+  <div class="page-hero">
+    <div class="page-hero-badge">Nos repr&#233;sentants</div>
+    <h1>L'&#201;quipe du Parti</h1>
+    <p>Des hommes et des femmes engag&#233;s pour Los Santos</p>
+  </div>
+  <section class="section s-light">
+    <div class="wrap">
+      <div class="team-cat">Direction Ex&#233;cutive</div>
+      <div class="team-grid team-feat" id="teamFeatured">
+        <div class="member-card feat rev" data-idx="0">
+          <div class="member-photo"><div class="photo-ph" style="background:linear-gradient(135deg,#1a3a6b,#0057b8)">?</div></div>
+          <span class="m-status actif">Actif</span>
+          <div class="m-badge">Pr&#233;sident</div>
+          <h3 class="m-name">Nom du Pr&#233;sident</h3>
+          <div class="m-role">Pr&#233;sident du Parti</div>
+          <div class="m-date">Membre depuis <span class="m-since">-</span></div>
+          <p class="m-bio empty-dark">&#192; remplir depuis l'Admin</p>
+          <div class="m-exp"></div>
+        </div>
+        <div class="member-card feat rev" data-idx="1">
+          <div class="member-photo"><div class="photo-ph" style="background:linear-gradient(135deg,#b22234,#8b0000)">?</div></div>
+          <span class="m-status actif">Actif</span>
+          <div class="m-badge vp">Vice-Pr&#233;sident</div>
+          <h3 class="m-name">Nom du Vice-Pr&#233;sident</h3>
+          <div class="m-role">Vice-Pr&#233;sident du Parti</div>
+          <div class="m-date">Membre depuis <span class="m-since">-</span></div>
+          <p class="m-bio empty-dark">&#192; remplir depuis l'Admin</p>
+          <div class="m-exp"></div>
+        </div>
+      </div>
+      <div class="team-cat">Membres &amp; Conseillers</div>
+      <div class="team-grid team-reg" id="teamGrid">
+        <div class="member-card rev" data-idx="2"><div class="member-photo"><div class="photo-ph" style="background:linear-gradient(135deg,#1a6b3a,#0a8a4a)">?</div></div><span class="m-status actif">Actif</span><div class="m-badge cons">Conseiller</div><h3 class="m-name">Membre 3</h3><div class="m-role">Fonction</div><div class="m-date">Membre depuis <span class="m-since">-</span></div><p class="m-bio empty-dark">&#192; remplir</p><div class="m-exp"></div></div>
+        <div class="member-card rev" data-idx="3"><div class="member-photo"><div class="photo-ph" style="background:linear-gradient(135deg,#6b1a5a,#9b2d7a)">?</div></div><span class="m-status actif">Actif</span><div class="m-badge cons">Conseiller</div><h3 class="m-name">Membre 4</h3><div class="m-role">Fonction</div><div class="m-date">Membre depuis <span class="m-since">-</span></div><p class="m-bio empty-dark">&#192; remplir</p><div class="m-exp"></div></div>
+        <div class="member-card rev" data-idx="4"><div class="member-photo"><div class="photo-ph" style="background:linear-gradient(135deg,#6b5a1a,#9b8a2d)">?</div></div><span class="m-status actif">Actif</span><div class="m-badge memb">Membre</div><h3 class="m-name">Membre 5</h3><div class="m-role">Fonction</div><div class="m-date">Membre depuis <span class="m-since">-</span></div><p class="m-bio empty-dark">&#192; remplir</p><div class="m-exp"></div></div>
+        <div class="member-card rev" data-idx="5"><div class="member-photo"><div class="photo-ph" style="background:linear-gradient(135deg,#1a5a6b,#2d8a9b)">?</div></div><span class="m-status actif">Actif</span><div class="m-badge memb">Membre</div><h3 class="m-name">Membre 6</h3><div class="m-role">Fonction</div><div class="m-date">Membre depuis <span class="m-since">-</span></div><p class="m-bio empty-dark">&#192; remplir</p><div class="m-exp"></div></div>
+      </div>
+    </div>
+  </section>
+  <footer><div class="ft-bot"><div class="wrap"><p>&#169; 2025 Parti D&#233;mocrate &#8212; <em>"Pour le Peuple, Par le Peuple."</em></p></div></div></footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: ACTUALITES
+══════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-actualites">
+  <div class="page-hero">
+    <div class="page-hero-badge">Communiqu&#233;s</div>
+    <h1>Actualit&#233;s du Parti</h1>
+    <p>Restez inform&#233;s des actions et positions du Parti D&#233;mocrate</p>
+  </div>
+  <section class="section s-dark">
+    <div class="wrap">
+      <div class="actu-grid" id="actuGrid">
+        <article class="news-card feat rev" data-idx="0"><div class="news-tag">Communiqu&#233;</div><div class="news-date">Date</div><h3 class="news-title">Article principal</h3><p class="news-excerpt empty-dark" style="color:rgba(255,255,255,.35);font-style:italic">&#192; remplir depuis l'Admin</p></article>
+        <article class="news-card rev" data-idx="1"><div class="news-tag">Annonce</div><div class="news-date">Date</div><h3 class="news-title">Article 2</h3><p class="news-excerpt empty-dark" style="color:rgba(255,255,255,.35);font-style:italic">&#192; remplir</p></article>
+        <article class="news-card rev" data-idx="2"><div class="news-tag">Annonce</div><div class="news-date">Date</div><h3 class="news-title">Article 3</h3><p class="news-excerpt empty-dark" style="color:rgba(255,255,255,.35);font-style:italic">&#192; remplir</p></article>
+        <article class="news-card rev" data-idx="3"><div class="news-tag">Annonce</div><div class="news-date">Date</div><h3 class="news-title">Article 4</h3><p class="news-excerpt empty-dark" style="color:rgba(255,255,255,.35);font-style:italic">&#192; remplir</p></article>
+      </div>
+    </div>
+  </section>
+  <footer><div class="ft-bot"><div class="wrap"><p>&#169; 2025 Parti D&#233;mocrate &#8212; <em>"Pour le Peuple, Par le Peuple."</em></p></div></div></footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: PROPOSITIONS
+══════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-propositions">
+  <div class="page-hero">
+    <div class="page-hero-badge">L&#233;gislation</div>
+    <h1>Propositions de Lois</h1>
+    <p>Nos initiatives concr&#232;tes pour am&#233;liorer Los Santos</p>
+  </div>
+  <section class="section s-dark">
+    <div class="wrap">
+      <div class="props-stats">
+        <div class="pstat"><div class="pstat-n" id="psTot">0</div><div class="pstat-l">Total</div></div>
+        <div class="pstat"><div class="pstat-n" id="psApp">0</div><div class="pstat-l">Approuv&#233;es</div></div>
+        <div class="pstat"><div class="pstat-n" id="psCou">0</div><div class="pstat-l">En cours</div></div>
+        <div class="pstat"><div class="pstat-n" id="psRej">0</div><div class="pstat-l">Rejet&#233;es</div></div>
+      </div>
+      <div class="filters">
+        <button class="fbtn on" onclick="filterProps('all',this)">Toutes</button>
+        <button class="fbtn" onclick="filterProps('approuvee',this)">&#10003; Approuv&#233;es</button>
+        <button class="fbtn" onclick="filterProps('en-cours',this)">&#9679; En cours</button>
+        <button class="fbtn" onclick="filterProps('en-attente',this)">&#9711; En attente</button>
+        <button class="fbtn" onclick="filterProps('rejetee',this)">&#10005; Rejet&#233;es</button>
+      </div>
+      <div class="props-list" id="propsList">
+        <div class="prop-empty" id="propsEmpty">Aucune proposition pour l'instant. &#192; ajouter depuis l'Admin.</div>
+      </div>
+      <div class="cit-box">
+        <h3>&#128161; Vous avez une id&#233;e ?</h3>
+        <p>Soumettez votre proposition au Parti D&#233;mocrate.</p>
+        <form class="cit-form" id="citizenForm">
+          <div class="fg"><label>Votre nom RP *</label><input type="text" placeholder="Pr&#233;nom Nom" required /></div>
+          <div class="fg"><label>Cat&#233;gorie</label>
+            <select><option>— S&#233;lectionner —</option><option>S&#233;curit&#233;</option><option>Justice</option><option>&#201;conomie</option><option>Emploi</option><option>Services publics</option><option>Ville</option><option>Autre</option></select>
+          </div>
+          <div class="fg"><label>Titre *</label><input type="text" placeholder="Titre de votre proposition" required /></div>
+          <div class="fg"><label>D&#233;tail *</label><textarea rows="5" placeholder="D&#233;crivez votre proposition..." required></textarea></div>
+          <button type="submit" class="btn btn-primary">&#9658; Soumettre</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <footer><div class="ft-bot"><div class="wrap"><p>&#169; 2025 Parti D&#233;mocrate &#8212; <em>"Pour le Peuple, Par le Peuple."</em></p></div></div></footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE: REJOINDRE
+══════════════════════════════════════════════════════════════ -->
+<div class="page" id="page-rejoindre">
+  <div class="page-hero">
+    <div class="page-hero-badge">Engagement Citoyen</div>
+    <h1>Adh&#233;rer au Parti D&#233;mocrate</h1>
+    <p>Ensemble, nous pouvons construire une soci&#233;t&#233; plus juste, prospère et d&#233;mocratique</p>
+  </div>
+
+  <section class="section s-dark">
+    <div class="wrap">
+
+      <!-- ── ÉTAPES ── -->
+      <div class="steps">
+        <div class="step active" id="step1"><div class="step-num">1</div><div class="step-label">Candidature</div></div>
+        <div class="step" id="step2"><div class="step-num">2</div><div class="step-label">&#201;valuation</div></div>
+        <div class="step" id="step3"><div class="step-num">3</div><div class="step-label">Int&#233;gration</div></div>
+      </div>
+
+      <!-- ── POURQUOI NOUS REJOINDRE ── -->
+      <div class="s-head"><div class="s-label lt">Les avantages</div><h2 class="s-title lt">Pourquoi nous rejoindre ?</h2></div>
+      <div class="why-grid">
+        <div class="why-card rev"><div class="why-icon">&#128228;</div><h4>Droit de vote</h4><p>Participez aux d&#233;cisions importantes du parti et influencez notre programme.</p></div>
+        <div class="why-card rev"><div class="why-icon">&#129309;</div><h4>R&#233;seau actif</h4><p>Rejoignez une communaut&#233; engag&#233;e et &#233;changez avec des membres partageant vos valeurs.</p></div>
+        <div class="why-card rev"><div class="why-icon">&#127963;</div><h4>Formation</h4><p>B&#233;n&#233;ficiez de formations pour d&#233;velopper vos comp&#233;tences politiques et civiques.</p></div>
+        <div class="why-card rev"><div class="why-icon">&#128226;</div><h4>Expression</h4><p>Proposez vos id&#233;es et contribuez directement &#224; l'&#233;laboration de nos politiques.</p></div>
+        <div class="why-card rev"><div class="why-icon">&#128196;</div><h4>Carte membre</h4><p>Obtenez votre carte officielle num&#233;rique personnalis&#233;e avec votre photo.</p></div>
+      </div>
+
+      <!-- ── TABS ── -->
+      <div class="adh-tabs">
+        <button class="adh-tab on" onclick="switchAdhTab('candidature')">&#9998; D&#233;poser ma candidature</button>
+        <button class="adh-tab" onclick="switchAdhTab('connexion')">&#128100; Acc&#233;der &#224; ma carte</button>
+      </div>
+
+      <!-- ═══════════════════════════════
+           PANEL: CANDIDATURE
+      ═══════════════════════════════ -->
+      <div class="adh-panel on" id="adh-candidature">
+        <div class="adh-form-wrap">
+          <form class="adh-form-box" id="signupForm" onsubmit="doSignup(event)">
+
+            <!-- Section 1: Infos perso -->
+            <div class="form-section-title"><span>&#128100;</span> Informations Personnelles</div>
+            <div class="form-row">
+              <div class="fg"><label>Pr&#233;nom RP *</label><input type="text" id="su-fname" placeholder="Votre pr&#233;nom" required/></div>
+              <div class="fg"><label>Nom RP *</label><input type="text" id="su-lname" placeholder="Votre nom" required/></div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>Pseudo unique *<br><small style="color:var(--g-mid);font-weight:400">Pour acc&#233;der &#224; votre carte</small></label><input type="text" id="su-pseudo" placeholder="Ex: jmartin_pd" required/></div>
+              <div class="fg"><label>Mot de passe *</label><input type="password" id="su-pass" placeholder="Choisissez un mot de passe" required/></div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>T&#233;l&#233;phone RP</label><input type="text" id="su-phone" placeholder="Ex: 555-1234"/></div>
+              <div class="fg"><label>Profession RP</label><input type="text" id="su-job" placeholder="Ex: Avocat, M&#233;decin..."/></div>
+            </div>
+            <div class="fg"><label>Discord</label><input type="text" id="su-discord" placeholder="Ex: pseudo#1234 ou pseudo"/></div>
+
+            <!-- Section 2: Motivation -->
+            <div class="form-section-title" style="margin-top:1.5rem"><span>&#128172;</span> Votre Motivation</div>
+            <div class="fg">
+              <label>Pourquoi souhaitez-vous rejoindre le Parti D&#233;mocrate ? *<br><small style="color:var(--g-mid);font-weight:400">D&#233;crivez vos motivations et ce que vous aimeriez apporter (minimum 100 caract&#232;res)</small></label>
+              <textarea id="su-motiv" rows="5" placeholder="D&#233;crivez vos motivations, vos valeurs et ce que vous souhaitez apporter au Parti D&#233;mocrate..." required oninput="updateCharCount(this,'motivCount',100)"></textarea>
+              <div class="char-counter" id="motivCount">0 caract&#232;res</div>
+            </div>
+            <div class="fg">
+              <label>Exp&#233;rience politique ou associative</label>
+              <textarea id="su-exp" rows="3" placeholder="Avez-vous d&#233;j&#224; &#233;t&#233; engag&#233; dans la vie politique ou associative ?"></textarea>
+            </div>
+
+            <!-- Section 3: Centres d'intérêt -->
+            <div class="form-section-title" style="margin-top:1.5rem"><span>&#127919;</span> Centres d'Int&#233;r&#234;t</div>
+            <p style="font-size:.82rem;color:var(--g-mid);margin-bottom:.75rem">Sujets qui vous int&#233;ressent particuli&#232;rement :</p>
+            <div class="checkbox-grid">
+              <div class="checkbox-item" onclick="toggleInterest(this)"><input type="checkbox" value="Economie" id="int-eco"/><label for="int-eco">&#128200; &#201;conomie &amp; Emploi</label></div>
+              <div class="checkbox-item" onclick="toggleInterest(this)"><input type="checkbox" value="Social" id="int-soc"/><label for="int-soc">&#129309; Social &amp; Sant&#233;</label></div>
+              <div class="checkbox-item" onclick="toggleInterest(this)"><input type="checkbox" value="Securite" id="int-sec"/><label for="int-sec">&#128737; S&#233;curit&#233;</label></div>
+              <div class="checkbox-item" onclick="toggleInterest(this)"><input type="checkbox" value="Justice" id="int-jus"/><label for="int-jus">&#9878; Affaires Judiciaires</label></div>
+              <div class="checkbox-item" onclick="toggleInterest(this)"><input type="checkbox" value="Ville" id="int-vil"/><label for="int-vil">&#127961; Ville &amp; Infra</label></div>
+              <div class="checkbox-item" onclick="toggleInterest(this)"><input type="checkbox" value="Communication" id="int-com"/><label for="int-com">&#128227; Communication</label></div>
+            </div>
+
+            <!-- Error -->
+            <div id="signupErr" style="display:none;background:#fee2e2;color:#dc2626;font-size:.82rem;padding:.6rem .9rem;border-radius:6px;margin-bottom:.75rem"></div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" style="flex:2">&#9733; Soumettre ma candidature</button>
+              <button type="button" class="btn-draft" onclick="saveDraft()">&#128190; Sauvegarder le brouillon</button>
+              <button type="button" class="btn-clear" onclick="clearForm()">&#x2715; Effacer</button>
+            </div>
+            <div class="draft-saved" id="draftSaved"><span>&#10003;</span> Brouillon sauvegard&#233; !</div>
+            <p style="text-align:center;font-size:.8rem;color:var(--g-mid);margin-top:1rem">D&#233;j&#224; membre ? <button type="button" onclick="switchAdhTab('connexion')" style="background:none;border:none;color:var(--blue-main);font-weight:700;cursor:pointer;font-size:.8rem">Acc&#233;der &#224; ma carte &#8594;</button></p>
+          </form>
+
+          <!-- Help box -->
+          <div class="help-box">
+            <h4>&#128795; Besoin d'aide ?</h4>
+            <div class="help-row"><span>&#128172;</span> Notre &#233;quipe est disponible pour vous accompagner</div>
+            <div class="help-row"><span>&#128222;</span> Contactez-nous via la page <button onclick="goPage('contact')" style="background:none;border:none;color:var(--gold);font-weight:700;cursor:pointer;font-size:.875rem">Contact</button></div>
+            <div class="help-row"><span>&#128337;</span> Lundi au Dimanche, 24h/24</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+           PANEL: CONNEXION / CARTE
+      ═══════════════════════════════ -->
+      <div class="adh-panel" id="adh-connexion">
+
+        <!-- Login -->
+        <div class="login-box" id="loginBox">
+          <h3>&#128100; Connexion Membre</h3>
+          <p class="sub">Acc&#233;dez &#224; votre carte membre officielle</p>
+          <div class="fg"><label style="color:var(--g-dark)">Pseudo</label><input type="text" id="li-pseudo" placeholder="Votre pseudo"/></div>
+          <div class="fg"><label style="color:var(--g-dark)">Mot de passe</label><input type="password" id="li-pass" placeholder="Votre mot de passe"/></div>
+          <div id="liErr" style="display:none;background:#fee2e2;color:#dc2626;font-size:.82rem;padding:.55rem .9rem;border-radius:6px;margin-bottom:.75rem">Pseudo ou mot de passe incorrect.</div>
+          <button class="btn btn-primary btn-full" onclick="doMemberLogin()" style="margin-bottom:.75rem">Se connecter</button>
+          <p style="text-align:center;font-size:.8rem;color:var(--g-mid)">Pas encore membre ? <button onclick="switchAdhTab('candidature')" style="background:none;border:none;color:var(--blue-main);font-weight:700;cursor:pointer;font-size:.8rem">D&#233;poser ma candidature &#8594;</button></p>
+        </div>
+
+        <!-- Carte membre -->
+        <div id="memberCardView" style="display:none;max-width:520px;margin:0 auto">
+          <div class="member-card-page">
+            <div class="mcard-header">
+              <div class="mcard-avatar" onclick="triggerPhotoUpload()" title="Changer la photo">
+                <img id="mcardPhoto" src="" alt="" style="display:none"/>
+                <span class="mcard-avatar-init" id="mcardInit">?</span>
+                <div class="mcard-avatar-overlay"><span>Changer<br>photo</span></div>
+              </div>
+              <input type="file" class="photo-input" id="photoFileInput" accept="image/*" onchange="handlePhotoUpload(event)"/>
+              <div class="mcard-info">
+                <div style="display:flex;align-items:center;gap:.4rem;margin-bottom:.3rem"><span style="color:var(--gold);font-size:.9rem">&#9733;</span><span style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)">Parti D&#233;mocrate</span></div>
+                <h3 id="mc-fullname">Pr&#233;nom Nom</h3>
+                <div class="mc-role" id="mc-role">Membre</div>
+                <div class="mc-num" id="mc-num">N&#176; — —</div>
+              </div>
+            </div>
+            <div class="mcard-body">
+              <div class="mc-status">Membre Actif</div>
+              <div class="mcard-row">
+                <div class="mcard-field"><label>T&#233;l&#233;phone RP</label><span id="mc-phone">—</span></div>
+                <div class="mcard-field"><label>Profession</label><span id="mc-job">—</span></div>
+              </div>
+              <div class="mcard-row">
+                <div class="mcard-field"><label>Membre depuis</label><span id="mc-since">—</span></div>
+                <div class="mcard-field"><label>Discord</label><span id="mc-discord">—</span></div>
+              </div>
+              <div class="mcard-field" style="margin-bottom:.75rem">
+                <label>Centres d'int&#233;r&#234;t</label>
+                <div class="mc-interests" id="mc-interests"></div>
+              </div>
+              <div class="mcard-actions">
+                <button class="btn btn-primary" onclick="downloadCard()" style="flex:1;font-size:.82rem;padding:.6rem 1rem">&#8681; Carte PDF</button>
+                <button class="btn" onclick="doMemberLogout()" style="flex:1;font-size:.82rem;padding:.6rem 1rem;background:#f8fafc;color:var(--g-dark);border-color:var(--g-light)">&#x1F6AA; D&#233;connexion</button>
+              </div>
+              <div style="margin-top:.75rem;border-top:1px solid var(--g-light);padding-top:.75rem;text-align:center">
+                <button onclick="confirmQuit()" style="background:none;border:none;font-size:.78rem;color:var(--g-mid);cursor:pointer;text-decoration:underline">Quitter le Parti D&#233;mocrate</button>
+              </div>
+            </div>
+          </div>
+          <p style="text-align:center;font-size:.72rem;color:rgba(255,255,255,.35);margin-top:1rem">Cliquez sur votre photo pour la modifier &#183; Carte officielle Parti D&#233;mocrate Los Santos</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <footer><div class="ft-bot"><div class="wrap"><p>&#169; 2025 Parti D&#233;mocrate &#8212; <em>"Pour le Peuple, Par le Peuple."</em></p></div></div></footer>
+</div>
+
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="page-hero-badge">Nous &#233;crire</div>
+    <h1>Contact</h1>
+    <p>Notre &#233;quipe est &#224; votre disposition</p>
+  </div>
+  <section class="section s-light">
+    <div class="wrap">
+      <div class="contact-cards">
+        <div class="cc rev"><div class="cc-icon">&#128205;</div><h4>Si&#232;ge du Parti</h4><p id="contactAddress">&#192; remplir</p></div>
+        <div class="cc rev"><div class="cc-icon">&#128222;</div><h4>T&#233;l&#233;phone RP</h4><p id="contactPhone">&#192; remplir</p></div>
+        <div class="cc rev"><div class="cc-icon">&#128172;</div><h4>Discord</h4><p id="contactDiscord">&#192; remplir</p></div>
+        <div class="cc rev"><div class="cc-icon">&#128226;</div><h4>Porte-Parole</h4><p id="contactSpoker">&#192; remplir</p></div>
+      </div>
+      <div class="contact-form-box">
+        <h3>Envoyer un message</h3>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="fg"><label>Nom RP</label><input type="text" placeholder="Votre nom RP" /></div>
+            <div class="fg"><label>Sujet</label><input type="text" placeholder="Objet" /></div>
+          </div>
+          <div class="fg"><label>Message</label><textarea rows="4" placeholder="Votre message..."></textarea></div>
+          <button type="submit" class="btn btn-primary">Envoyer</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <footer><div class="ft-bot"><div class="wrap"><p>&#169; 2025 Parti D&#233;mocrate &#8212; <em>"Pour le Peuple, Par le Peuple."</em></p></div></div></footer>
+</div>
+
+<!-- ══ ADMIN LOGIN MODAL ═══════════════════════════════════════ -->
+<div class="modal-ov" id="adminLoginOv">
+  <div class="admin-login">
+    <button class="m-close" onclick="closeAdminLogin()">&#x2715;</button>
+    <h2>&#x1F512; Espace Admin</h2>
+    <p>Connectez-vous pour modifier le site</p>
+    <div class="l-err" id="loginErr">Identifiant ou mot de passe incorrect.</div>
+    <div class="fg"><label>Identifiant</label><input type="text" id="adminUser" placeholder="Identifiant" autocomplete="off" /></div>
+    <div class="fg"><label>Mot de passe</label><input type="password" id="adminPass" placeholder="Mot de passe" /></div>
+    <button class="btn btn-primary btn-full" onclick="doLogin()" style="margin-top:.5rem">Se connecter</button>
+  </div>
+</div>
+
+<!-- ══ TOAST ═══════════════════════════════════════════════════ -->
+<div class="a-toast" id="aToast"></div>
+
+<!-- ══ ADMIN PANEL ═════════════════════════════════════════════ -->
+<div class="admin-panel" id="adminPanel">
+  <div class="ap-head">
+    <h3>&#9881; Admin</h3>
+    <span class="badge">Connect&#233;</span>
+    <button class="ap-close" onclick="closeAdminPanel()">&#x2715;</button>
+  </div>
+  <div class="ap-tabs">
+    <button class="ap-tab on" onclick="switchTab('general')">G&#233;n&#233;ral</button>
+    <button class="ap-tab" onclick="switchTab('membres')">Membres</button>
+    <button class="ap-tab" onclick="switchTab('actu')">Actu</button>
+    <button class="ap-tab" onclick="switchTab('prog')">Programme</button>
+    <button class="ap-tab" onclick="switchTab('lois')">Lois</button>
+    <button class="ap-tab" onclick="switchTab('adh')">Adh.</button>
+  </div>
+  <div class="ap-body">
+
+    <!-- GENERAL -->
+    <div class="ap-sec on" id="tab-general">
+      <div class="afg"><div class="afg-t">&#127968; Slogan Hero</div>
+        <div class="af"><label>Ligne 1</label><input type="text" id="ed-hero1"/></div>
+        <div class="af"><label>Ligne 2 (dor&#233;e)</label><input type="text" id="ed-hero2"/></div>
+        <div class="af"><label>Sous-titre</label><textarea id="ed-heroSub" rows="2"></textarea></div>
+        <div class="af"><label>Membres</label><input type="number" id="ed-statMembers" min="0"/></div>
+        <div class="af"><label>Propositions</label><input type="number" id="ed-statProps" min="0"/></div>
+        <div class="af"><label>Ann&#233;es</label><input type="number" id="ed-statYears" min="0"/></div>
+        <button class="aab" onclick="applyHero()">Appliquer</button>
+      </div>
+      <div class="afg"><div class="afg-t">&#128172; Message Pr&#233;sident</div>
+        <div class="apr"><div class="aprev" id="presPhotoPreview"><span>?</span></div>
+          <div style="flex:1"><div class="af" style="margin:0"><label>URL Photo</label><input type="text" id="ed-presPhoto" placeholder="https://..." oninput="prevPresPhoto()"/></div></div>
+        </div>
+        <div class="af"><label>Initiales</label><input type="text" id="ed-presInitials" maxlength="3" placeholder="JM"/></div>
+        <div class="af"><label>Citation</label><textarea id="ed-presQuoteIn" rows="4"></textarea></div>
+        <div class="af"><label>Nom</label><input type="text" id="ed-presName"/></div>
+        <div class="af"><label>Titre</label><input type="text" id="ed-presTitle"/></div>
+        <button class="aab" onclick="applyPresident()">Appliquer</button>
+      </div>
+      <div class="afg"><div class="afg-t">&#128227; Ticker</div>
+        <div class="af"><label>Messages s&#233;par&#233;s par |</label><textarea id="ed-ticker" rows="3" placeholder="Message 1 | Message 2"></textarea></div>
+        <button class="aab" onclick="applyTicker()">Appliquer</button>
+      </div>
+      <div class="afg"><div class="afg-t">&#127981; Histoire du Parti</div>
+        <div class="af"><label>Titre bloc 1</label><input type="text" id="ed-s1t"/></div>
+        <div class="af"><label>Texte bloc 1</label><textarea id="ed-s1p" rows="3"></textarea></div>
+        <div class="af"><label>Titre bloc 2</label><input type="text" id="ed-s2t"/></div>
+        <div class="af"><label>Texte bloc 2</label><textarea id="ed-s2p" rows="3"></textarea></div>
+        <button class="aab" onclick="applyStory()">Appliquer</button>
+      </div>
+      <div class="afg"><div class="afg-t">&#9878; Valeurs (titres)</div>
+        <div class="af"><label>Valeur 1</label><input type="text" id="ed-v1t"/></div>
+        <div class="af"><label>Valeur 2</label><input type="text" id="ed-v2t"/></div>
+        <div class="af"><label>Valeur 3</label><input type="text" id="ed-v3t"/></div>
+        <div class="af"><label>Valeur 4</label><input type="text" id="ed-v4t"/></div>
+        <div class="af"><label>Valeur 5</label><input type="text" id="ed-v5t"/></div>
+        <div class="af"><label>Valeur 6</label><input type="text" id="ed-v6t"/></div>
+        <button class="aab" onclick="applyValeurs()">Appliquer</button>
+      </div>
+      <div class="afg"><div class="afg-t">&#128205; Contact</div>
+        <div class="af"><label>Adresse</label><input type="text" id="ed-addr"/></div>
+        <div class="af"><label>T&#233;l&#233;phone RP</label><input type="text" id="ed-phone"/></div>
+        <div class="af"><label>Discord</label><input type="text" id="ed-discord"/></div>
+        <div class="af"><label>Porte-parole</label><input type="text" id="ed-spoker"/></div>
+        <button class="aab" onclick="applyContact()">Appliquer</button>
+      </div>
+      <button class="alb" onclick="doLogout()">&#x1F6AA; D&#233;connexion</button>
+    </div>
+
+    <!-- MEMBRES -->
+    <div class="ap-sec" id="tab-membres">
+      <div class="afg"><div class="afg-t">S&#233;lectionner</div>
+        <div class="af"><select id="memberSelect" onchange="loadMember()">
+          <option value="0">Membre 1 &#8212; Pr&#233;sident</option>
+          <option value="1">Membre 2 &#8212; Vice-Pr&#233;sident</option>
+          <option value="2">Membre 3</option><option value="3">Membre 4</option>
+          <option value="4">Membre 5</option><option value="5">Membre 6</option>
+        </select></div>
+      </div>
+      <div class="afg"><div class="afg-t">&#9999; Modifier</div>
+        <div class="apr"><div class="aprev" id="photoPreview"><span>?</span></div>
+          <div style="flex:1"><div class="af" style="margin:0"><label>URL Photo</label><input type="text" id="ed-mPhoto" placeholder="https://..." oninput="prevMemberPhoto()"/></div></div>
+        </div>
+        <div class="af"><label>Initiales</label><input type="text" id="ed-mInit" maxlength="3"/></div>
+        <div class="af"><label>Nom RP</label><input type="text" id="ed-mName"/></div>
+        <div class="af"><label>Fonction</label><input type="text" id="ed-mRole"/></div>
+        <div class="af"><label>Description</label><textarea id="ed-mBio" rows="3"></textarea></div>
+        <div class="af"><label>Date d'adh&#233;sion</label><input type="text" id="ed-mDate" placeholder="01/03/2025"/></div>
+        <div class="af"><label>Statut</label><select id="ed-mStatus"><option value="actif">Actif</option><option value="inactif">Inactif</option></select></div>
+        <div class="af"><label>Expertises (s&#233;par&#233;es par | )</label><input type="text" id="ed-mExp" placeholder="S&#233;curit&#233; | Justice | &#201;conomie"/></div>
+        <button class="aab" onclick="applyMember()">Appliquer</button>
+      </div>
+    </div>
+
+    <!-- ACTU -->
+    <div class="ap-sec" id="tab-actu">
+      <div class="afg"><div class="afg-t">S&#233;lectionner</div>
+        <div class="af"><select id="newsSelect" onchange="loadNews()">
+          <option value="0">Article 1 (principal)</option><option value="1">Article 2</option>
+          <option value="2">Article 3</option><option value="3">Article 4</option>
+        </select></div>
+      </div>
+      <div class="afg"><div class="afg-t">&#9999; Modifier</div>
+        <div class="af"><label>Cat&#233;gorie</label><input type="text" id="ed-nTag" placeholder="Communiqu&#233;, Discours..."/></div>
+        <div class="af"><label>Date</label><input type="text" id="ed-nDate" placeholder="15 Mars 2025"/></div>
+        <div class="af"><label>Titre</label><input type="text" id="ed-nTitle"/></div>
+        <div class="af"><label>Contenu</label><textarea id="ed-nExcerpt" rows="6"></textarea></div>
+        <button class="aab" onclick="applyNews()">Appliquer</button>
+      </div>
+    </div>
+
+    <!-- PROGRAMME -->
+    <div class="ap-sec" id="tab-prog">
+      <div class="afg"><div class="afg-t">S&#233;lectionner</div>
+        <div class="af"><select id="progSelect" onchange="loadProg()">
+          <option value="0">Pilier 01</option><option value="1">Pilier 02</option>
+          <option value="2">Pilier 03</option><option value="3">Pilier 04</option>
+          <option value="4">Pilier 05</option><option value="5">Pilier 06</option>
+        </select></div>
+      </div>
+      <div class="afg"><div class="afg-t">&#9999; Modifier</div>
+        <div class="af"><label>Titre</label><input type="text" id="ed-pTitle"/></div>
+        <div class="af"><label>Mesures (une par ligne)</label><textarea id="ed-pItems" rows="8" placeholder="Mesure 1&#10;Mesure 2&#10;Mesure 3"></textarea></div>
+        <button class="aab" onclick="applyProg()">Appliquer</button>
+      </div>
+    </div>
+
+    <!-- LOIS -->
+    <div class="ap-sec" id="tab-lois">
+      <div class="afg"><div class="afg-t">&#9878; Ajouter une proposition</div>
+        <div class="af"><label>Cat&#233;gorie</label><input type="text" id="ed-lCat" placeholder="S&#233;curit&#233;, Justice..."/></div>
+        <div class="af"><label>Date</label><input type="text" id="ed-lDate" placeholder="10 Mars 2025"/></div>
+        <div class="af"><label>Titre *</label><input type="text" id="ed-lTitle" placeholder="Titre de la proposition"/></div>
+        <div class="af"><label>Contenu</label><textarea id="ed-lText" rows="5"></textarea></div>
+        <div class="af"><label>Statut</label><select id="ed-lStatus">
+          <option value="en-attente">En attente</option><option value="en-cours">En cours</option>
+          <option value="approuvee">Approuv&#233;e</option><option value="rejetee">Rejet&#233;e</option>
+        </select></div>
+        <button class="aab" onclick="addProp()">+ Ajouter</button>
+      </div>
+      <div class="afg"><div class="afg-t">Liste des propositions</div>
+        <div id="adminPropsList"><p style="font-size:.78rem;color:#94a3b8;font-style:italic">Aucune proposition.</p></div>
+      </div>
+    </div>
+
+    <!-- ADHERENTS -->
+    <div class="ap-sec" id="tab-adh">
+      <div class="afg"><div class="afg-t">&#128100; Adh&#233;rents inscrits</div>
+        <div id="adminAdhList"><p style="font-size:.78rem;color:#94a3b8;font-style:italic">Aucun adh&#233;rent pour l'instant.</p></div>
+      </div>
+      <div class="afg" style="text-align:center">
+        <div class="afg-t">Compteur en direct</div>
+        <div style="font-family:var(--fs);font-size:2.5rem;font-weight:900;color:var(--blue-main)" id="adminAdhCount">0</div>
+        <p style="font-size:.78rem;color:#94a3b8;margin-top:.25rem">membres actifs</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ==============================================================
+   PARTI DEMOCRATE v2 — MULTI-PAGE + ADMIN
+============================================================== */
+var ADMIN_U = 'd\u00e9mocrate';
+var ADMIN_P = 'Nardo';
+var isAdmin = false;
+var propositions = [];
+
+/* ── PAGE ROUTER ──────────────────────────────────────────── */
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  var target = document.getElementById('page-' + name);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  // Update active nav
+  document.querySelectorAll('.nav-a').forEach(function(a){ a.classList.remove('active-page'); });
+  // Navbar solid on non-accueil
+  var nb = document.getElementById('navbar');
+  if (name === 'accueil') {
+    nb.classList.remove('solid');
+    nb.classList.remove('scrolled');
+  } else {
+    nb.classList.add('solid');
+  }
+  // Trigger reveals on new page
+  setTimeout(triggerReveals, 50);
+  // Sync home news when going to accueil
+  if (name === 'accueil') syncHomeNews();
+}
+
+/* ── SCROLL ───────────────────────────────────────────────── */
+window.addEventListener('scroll', function() {
+  var activePage = document.querySelector('.page.active');
+  if (activePage && activePage.id === 'page-accueil') {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  }
+});
+
+/* ── MOBILE MENU ──────────────────────────────────────────── */
+function toggleMenu() {
+  var m = document.getElementById('mobileMenu');
+  var b = document.getElementById('burger');
+  m.classList.toggle('open');
+  b.classList.toggle('open');
+}
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('burger').classList.remove('open');
+}
+
+/* ── REVEAL ───────────────────────────────────────────────── */
+function triggerReveals() {
+  var els = document.querySelectorAll('.page.active .rev');
+  els.forEach(function(el, i) {
+    el.style.transitionDelay = (i % 8 * 0.06) + 's';
+    setTimeout(function(){ el.classList.add('vis'); }, 30);
+  });
+}
+setTimeout(triggerReveals, 100);
+
+/* ── FORMS ────────────────────────────────────────────────── */
+/* joinForm handled by doSignup() */
+var cf = document.getElementById('contactForm');
+if (cf) cf.addEventListener('submit', function(e) {
+  e.preventDefault();
+  var b = cf.querySelector('button[type="submit"]');
+  var o = b.textContent; b.textContent = 'Envoy\u00e9 !'; b.style.background='#22c55e'; b.disabled=true;
+  setTimeout(function(){ b.textContent=o; b.style.background=''; b.disabled=false; cf.reset(); }, 3000);
+});
+var citF = document.getElementById('citizenForm');
+if (citF) citF.addEventListener('submit', function(e) {
+  e.preventDefault();
+  var b = citF.querySelector('button[type="submit"]');
+  var o = b.textContent; b.textContent='Envoy\u00e9 !'; b.style.background='#22c55e'; b.disabled=true;
+  setTimeout(function(){ b.textContent=o; b.style.background=''; b.disabled=false; citF.reset(); }, 3000);
+});
+
+/* ── TOAST ────────────────────────────────────────────────── */
+function toast(msg) {
+  var t = document.getElementById('aToast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 3000);
+}
+function flash(btn) {
+  if (!btn) return;
+  var o = btn.textContent; btn.classList.add('ok'); btn.textContent = 'Appliqu\u00e9 !';
+  setTimeout(function(){ btn.classList.remove('ok'); btn.textContent = o; }, 2000);
+}
+function g(id) { return document.getElementById(id).value.trim(); }
+
+/* ── ADMIN AUTH ───────────────────────────────────────────── */
+function openAdminLogin() {
+  if (isAdmin) { document.getElementById('adminPanel').classList.toggle('on'); return; }
+  document.getElementById('adminLoginOv').classList.add('on');
+  setTimeout(function(){ document.getElementById('adminUser').focus(); }, 100);
+}
+function closeAdminLogin() {
+  document.getElementById('adminLoginOv').classList.remove('on');
+  document.getElementById('loginErr').classList.remove('on');
+  document.getElementById('adminUser').value = '';
+  document.getElementById('adminPass').value = '';
+}
+function doLogin() {
+  var u = document.getElementById('adminUser').value.trim();
+  var p = document.getElementById('adminPass').value;
+  if (u === ADMIN_U && p === ADMIN_P) {
+    isAdmin = true; closeAdminLogin();
+    document.getElementById('adminPanel').classList.add('on');
+    var btn = document.getElementById('adminNavBtn');
+    btn.classList.add('logged-in'); btn.textContent = 'Admin';
+    loadAllFields();
+    toast('Connect\u00e9 en tant qu\'administrateur');
+  } else {
+    document.getElementById('loginErr').classList.add('on');
+    document.getElementById('adminPass').value = '';
+    document.getElementById('adminPass').focus();
+  }
+}
+function doLogout() {
+  isAdmin = false;
+  document.getElementById('adminPanel').classList.remove('on');
+  var btn = document.getElementById('adminNavBtn');
+  btn.classList.remove('logged-in');
+  btn.innerHTML = '&#x1F512; Admin';
+  toast('D\u00e9connect\u00e9');
+}
+function closeAdminPanel() { document.getElementById('adminPanel').classList.remove('on'); }
+document.addEventListener('keydown', function(e) {
+  if (e.key==='Enter' && document.getElementById('adminLoginOv').classList.contains('on')) doLogin();
+  if (e.key==='Escape') { closeAdminLogin(); closeAdminPanel(); }
+});
+document.getElementById('adminLoginOv').addEventListener('click', function(e) {
+  if (e.target===document.getElementById('adminLoginOv')) closeAdminLogin();
+});
+
+/* ── ADMIN TABS ───────────────────────────────────────────── */
+function switchTab(name) {
+  document.querySelectorAll('.ap-tab').forEach(function(b){ b.classList.remove('on'); });
+  document.querySelectorAll('.ap-sec').forEach(function(s){ s.classList.remove('on'); });
+  document.querySelectorAll('.ap-tab').forEach(function(b){
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').indexOf("'"+name+"'") >= 0) b.classList.add('on');
+  });
+  var sec = document.getElementById('tab-' + name);
+  if (sec) sec.classList.add('on');
+  if (name==='membres') loadMember();
+  if (name==='actu') loadNews();
+  if (name==='prog') loadProg();
+  if (name==='adh') {
+    renderAdminAdherents();
+    var countEl = document.getElementById('adminAdhCount');
+    if (countEl) countEl.textContent = adherents.filter(function(a){return a.active;}).length;
+  }
+}
+
+/* ── LOAD ALL ─────────────────────────────────────────────── */
+function loadAllFields() {
+  sv('ed-hero1', 'heroLine1'); sv('ed-hero2', 'heroLine2');
+  svi('ed-heroSub', 'heroSubtitle');
+  sv('ed-statMembers','statMembers'); sv('ed-statProps','statProps'); sv('ed-statYears','statYears');
+  svq('ed-presQuoteIn','presQuote'); sv('ed-presName','presName'); sv('ed-presTitle','presTitle'); sv('ed-presInitials','presInitials');
+  sv('ed-s1t','story1Title'); sv('ed-s1p','story1Text'); sv('ed-s2t','story2Title'); sv('ed-s2p','story2Text');
+  for(var i=1;i<=6;i++){sv('ed-v'+i+'t','v'+i+'t');}
+  sv('ed-addr','contactAddress'); sv('ed-phone','contactPhone'); sv('ed-discord','contactDiscord'); sv('ed-spoker','contactSpoker');
+  var tk = document.getElementById('tickerInner');
+  if (tk) {
+    var spans = tk.querySelectorAll('span'); var half=Math.floor(spans.length/2); var msgs=[];
+    for(var j=0;j<half;j++) msgs.push(spans[j].textContent.trim());
+    document.getElementById('ed-ticker').value = msgs.join(' | ');
+  }
+  loadMember(); loadNews(); loadProg();
+}
+function sv(edId, elId) {
+  var el = document.getElementById(elId); if (!el) return;
+  document.getElementById(edId).value = el.textContent.trim();
+}
+function svi(edId, elId) {
+  var el = document.getElementById(elId); if (!el) return;
+  document.getElementById(edId).value = el.innerText.trim();
+}
+function svq(edId, elId) {
+  var el = document.getElementById(elId); if (!el) return;
+  document.getElementById(edId).value = el.textContent.replace(/[\u00ab\u00bb\u201c\u201d"]/g,'').trim();
+}
+
+/* ── HERO ─────────────────────────────────────────────────── */
+function applyHero() {
+  var v1=g('ed-hero1'),v2=g('ed-hero2'),vs=g('ed-heroSub');
+  var vm=g('ed-statMembers'),vp=g('ed-statProps'),vy=g('ed-statYears');
+  if(v1) document.getElementById('heroLine1').textContent=v1;
+  if(v2) document.getElementById('heroLine2').textContent=v2;
+  if(vs) document.getElementById('heroSubtitle').innerHTML=vs.replace(/\n/g,'<br>');
+  if(vm!=='') document.getElementById('statMembers').textContent=vm;
+  if(vp!=='') document.getElementById('statProps').textContent=vp;
+  if(vy!=='') document.getElementById('statYears').textContent=vy;
+  flash(document.querySelector('#tab-general .afg:nth-child(1) .aab'));
+  toast('Hero mis \u00e0 jour');
+}
+
+/* ── PRESIDENT ────────────────────────────────────────────── */
+function prevPresPhoto() {
+  var url=g('ed-presPhoto'); var prev=document.getElementById('presPhotoPreview');
+  if(url) prev.innerHTML='<img src="'+url+'">';
+  else prev.innerHTML='<span>'+(g('ed-presInitials')||'?')+'</span>';
+}
+function applyPresident() {
+  var quote=g('ed-presQuoteIn'),name=g('ed-presName'),title=g('ed-presTitle');
+  var photo=g('ed-presPhoto'),inits=g('ed-presInitials');
+  if(document.getElementById('presQuote') && quote) document.getElementById('presQuote').textContent='\u00ab '+quote+' \u00bb';
+  if(document.getElementById('presName') && name) document.getElementById('presName').textContent=name;
+  if(document.getElementById('presTitle') && title) document.getElementById('presTitle').textContent=title;
+  var wrap=document.getElementById('presPhotoWrap');
+  if(wrap){
+    if(photo) wrap.innerHTML='<img src="'+photo+'" style="width:100%;height:100%;object-fit:cover;">';
+    else if(inits) wrap.innerHTML='<span class="pres-initials">'+inits+'</span>';
+  }
+  flash(document.querySelector('#tab-general .afg:nth-child(2) .aab'));
+  toast('Pr\u00e9sident mis \u00e0 jour');
+}
+
+/* ── TICKER ───────────────────────────────────────────────── */
+function applyTicker() {
+  var val=g('ed-ticker'); var tk=document.getElementById('tickerInner');
+  if(!tk||!val) return;
+  var parts=val.split('|').map(function(s){return s.trim();}).filter(Boolean);
+  tk.innerHTML=parts.concat(parts).map(function(p){return '<span>'+p+'</span>';}).join('\n');
+  flash(document.querySelector('#tab-general .afg:nth-child(3) .aab'));
+  toast('Ticker mis \u00e0 jour');
+}
+
+/* ── STORY ────────────────────────────────────────────────── */
+function applyStory() {
+  var s1t=g('ed-s1t'),s1p=g('ed-s1p'),s2t=g('ed-s2t'),s2p=g('ed-s2p');
+  if(s1t) document.getElementById('story1Title').textContent=s1t;
+  if(s1p) document.getElementById('story1Text').textContent=s1p;
+  if(s2t) document.getElementById('story2Title').textContent=s2t;
+  if(s2p) document.getElementById('story2Text').textContent=s2p;
+  flash(document.querySelector('#tab-general .afg:nth-child(4) .aab'));
+  toast('Histoire mise \u00e0 jour');
+}
+
+/* ── VALEURS ──────────────────────────────────────────────── */
+function applyValeurs() {
+  for(var i=1;i<=6;i++){var vt=g('ed-v'+i+'t'); if(vt) document.getElementById('v'+i+'t').textContent=vt;}
+  flash(document.querySelector('#tab-general .afg:nth-child(5) .aab'));
+  toast('Valeurs mises \u00e0 jour');
+}
+
+/* ── CONTACT ──────────────────────────────────────────────── */
+function applyContact() {
+  var a=g('ed-addr'),p=g('ed-phone'),d=g('ed-discord'),s=g('ed-spoker');
+  if(a) document.getElementById('contactAddress').textContent=a;
+  if(p) document.getElementById('contactPhone').textContent=p;
+  if(d) document.getElementById('contactDiscord').textContent=d;
+  if(s) document.getElementById('contactSpoker').textContent=s;
+  flash(document.querySelector('#tab-general .afg:nth-child(6) .aab'));
+  toast('Contact mis \u00e0 jour');
+}
+
+/* ── MEMBRES ──────────────────────────────────────────────── */
+function loadMember() {
+  var idx=parseInt(document.getElementById('memberSelect').value);
+  var cards=document.querySelectorAll('.member-card');
+  if(!cards[idx]) return;
+  var card=cards[idx];
+  var name=card.querySelector('.m-name'),role=card.querySelector('.m-role'),bio=card.querySelector('.m-bio');
+  var ph=card.querySelector('.photo-ph'),img=card.querySelector('.member-photo img');
+  var st=card.querySelector('.m-status'),dt=card.querySelector('.m-since'),exp=card.querySelector('.m-exp');
+  document.getElementById('ed-mName').value=name?name.textContent.trim():'';
+  document.getElementById('ed-mRole').value=role?role.textContent.trim():'';
+  document.getElementById('ed-mBio').value=bio?bio.textContent.trim():'';
+  if(img){document.getElementById('ed-mPhoto').value=img.src;document.getElementById('ed-mInit').value='';document.getElementById('photoPreview').innerHTML='<img src="'+img.src+'">';}
+  else if(ph){document.getElementById('ed-mPhoto').value='';var it=ph.textContent.trim();document.getElementById('ed-mInit').value=it==='?'?'':it;document.getElementById('photoPreview').innerHTML='<span>'+it+'</span>';}
+  if(st) document.getElementById('ed-mStatus').value=st.classList.contains('actif')?'actif':'inactif';
+  if(dt) document.getElementById('ed-mDate').value=dt.textContent.trim()==='-'?'':dt.textContent.trim();
+  if(exp){var tags=Array.from(exp.querySelectorAll('.exp-tag')).map(function(t){return t.textContent.trim();});document.getElementById('ed-mExp').value=tags.join(' | ');}
+  else document.getElementById('ed-mExp').value='';
+}
+function prevMemberPhoto() {
+  var url=g('ed-mPhoto'); var prev=document.getElementById('photoPreview');
+  if(url) prev.innerHTML='<img src="'+url+'">';
+  else prev.innerHTML='<span>'+(g('ed-mInit')||'?')+'</span>';
+}
+function applyMember() {
+  var idx=parseInt(document.getElementById('memberSelect').value);
+  var cards=document.querySelectorAll('.member-card');
+  if(!cards[idx]) return;
+  var card=cards[idx];
+  var nameV=g('ed-mName'),roleV=g('ed-mRole'),bioV=g('ed-mBio');
+  var photoV=g('ed-mPhoto'),initV=g('ed-mInit'),dateV=g('ed-mDate');
+  var statusV=document.getElementById('ed-mStatus').value,expV=g('ed-mExp');
+  var nEl=card.querySelector('.m-name'),rEl=card.querySelector('.m-role'),bEl=card.querySelector('.m-bio');
+  var pw=card.querySelector('.member-photo'),stEl=card.querySelector('.m-status'),dtEl=card.querySelector('.m-since'),expEl=card.querySelector('.m-exp');
+  if(nEl&&nameV) nEl.textContent=nameV;
+  if(rEl&&roleV) rEl.textContent=roleV;
+  if(bEl&&bioV){bEl.textContent=bioV;bEl.classList.remove('empty-dark');}
+  if(stEl){stEl.className='m-status '+statusV;stEl.textContent=statusV==='actif'?'Actif':'Inactif';}
+  if(dtEl&&dateV) dtEl.textContent=dateV;
+  if(expEl&&expV){
+    var tags=expV.split('|').map(function(s){return s.trim();}).filter(Boolean);
+    var cm={'s\u00e9curit\u00e9':'sec','securite':'sec','justice':'jus','\u00e9conomie':'eco','economie':'eco','social':'soc','mesures sociales':'soc','sant\u00e9':'san','sante':'san','communication':'com','juridique':'jur','juridiction':'jur'};
+    expEl.innerHTML=tags.map(function(t){var k=t.toLowerCase();return '<span class="exp-tag '+(cm[k]||'')+'">'+t+'</span>';}).join('');
+  }
+  if(pw){
+    if(photoV) pw.innerHTML='<img src="'+photoV+'" style="width:100%;height:100%;object-fit:cover;" alt="'+nameV+'">';
+    else if(initV){var ex=pw.querySelector('.photo-ph');var bg=ex?ex.style.background:'linear-gradient(135deg,#1a3a6b,#0057b8)';pw.innerHTML='<div class="photo-ph" style="background:'+bg+'">'+initV+'</div>';}
+  }
+  var sel=document.getElementById('memberSelect');
+  if(sel.options[idx]&&nameV) sel.options[idx].text=nameV+(roleV?' - '+roleV:'');
+  flash(document.querySelector('#tab-membres .aab'));
+  toast('Membre mis \u00e0 jour : '+nameV);
+}
+
+/* ── ACTUALITES ───────────────────────────────────────────── */
+function loadNews() {
+  var idx=parseInt(document.getElementById('newsSelect').value);
+  var cards=document.querySelectorAll('[data-idx]');
+  // Find news cards specifically
+  var newsCards = Array.from(document.querySelectorAll('.news-card[data-idx]'));
+  if(!newsCards[idx]) return;
+  var card=newsCards[idx];
+  var tag=card.querySelector('.news-tag'),d=card.querySelector('.news-date');
+  var t=card.querySelector('.news-title'),ex=card.querySelector('.news-excerpt');
+  document.getElementById('ed-nTag').value=tag?tag.textContent.trim():'';
+  document.getElementById('ed-nDate').value=d?d.textContent.trim():'';
+  document.getElementById('ed-nTitle').value=t?t.textContent.trim():'';
+  document.getElementById('ed-nExcerpt').value=ex?ex.textContent.trim():'';
+}
+function applyNews() {
+  var idx=parseInt(document.getElementById('newsSelect').value);
+  var newsCards=Array.from(document.querySelectorAll('.news-card[data-idx]'));
+  if(!newsCards[idx]) return;
+  var card=newsCards[idx];
+  var tv=g('ed-nTag'),dv=g('ed-nDate'),titv=g('ed-nTitle'),ev=g('ed-nExcerpt');
+  var tagEl=card.querySelector('.news-tag'),dEl=card.querySelector('.news-date');
+  var tEl=card.querySelector('.news-title'),exEl=card.querySelector('.news-excerpt');
+  if(tagEl&&tv) tagEl.textContent=tv;
+  if(dEl&&dv) dEl.textContent=dv;
+  if(tEl&&titv) tEl.textContent=titv;
+  if(exEl&&ev){exEl.textContent=ev;exEl.classList.remove('empty-dark');exEl.style.color='';}
+  var sel=document.getElementById('newsSelect');
+  if(sel.options[idx]&&titv) sel.options[idx].text='Article '+(idx+1)+' - '+titv.substring(0,28);
+  syncHomeNews();
+  flash(document.querySelector('#tab-actu .aab'));
+  toast('Article mis \u00e0 jour');
+}
+
+/* Sync top 2 news to home page */
+function syncHomeNews() {
+  var newsCards=Array.from(document.querySelectorAll('.news-card[data-idx]'));
+  var homeGrid=document.getElementById('homeNewsGrid');
+  if(!homeGrid) return;
+  homeGrid.innerHTML='';
+  var shown=0;
+  newsCards.forEach(function(card,i){
+    if(shown>=3) return;
+    var t=card.querySelector('.news-title');
+    var ex=card.querySelector('.news-excerpt');
+    if(t && t.textContent && !t.textContent.includes('Article') && !t.textContent.includes('principal')){
+      var mini=document.createElement('div');
+      mini.className='news-card rev'+(i===0?' feat':'');
+      mini.innerHTML='<div class="news-tag">'+(card.querySelector('.news-tag')?card.querySelector('.news-tag').textContent:'Actu')+'</div>'+
+        '<div class="news-date">'+(card.querySelector('.news-date')?card.querySelector('.news-date').textContent:'')+'</div>'+
+        '<h3 class="news-title">'+t.textContent+'</h3>'+
+        '<div class="news-more" onclick="goPage(\'actualites\')">Lire la suite \u2192</div>';
+      homeGrid.appendChild(mini);
+      shown++;
+    }
+  });
+  if(shown===0) homeGrid.innerHTML='<div style="color:rgba(255,255,255,.35);font-style:italic;text-align:center;padding:2rem">Les actualit\u00e9s appara\u00eetront ici.</div>';
+}
+
+/* ── PROGRAMME ────────────────────────────────────────────── */
+function loadProg() {
+  var idx=parseInt(document.getElementById('progSelect').value);
+  var cards=document.querySelectorAll('.prog-card');
+  if(!cards[idx]) return;
+  var card=cards[idx];
+  var t=card.querySelector('h3'),li=card.querySelectorAll('.prog-list li');
+  document.getElementById('ed-pTitle').value=t?t.textContent.trim():'';
+  var lines=Array.from(li).map(function(x){return x.textContent.trim();}).filter(function(x){return x&&x!=='\u00c0 remplir';});
+  document.getElementById('ed-pItems').value=lines.join('\n');
+}
+function applyProg() {
+  var idx=parseInt(document.getElementById('progSelect').value);
+  var cards=document.querySelectorAll('.prog-card');
+  if(!cards[idx]) return;
+  var card=cards[idx];
+  var tv=g('ed-pTitle'),iv=g('ed-pItems');
+  var tEl=card.querySelector('h3'),lEl=card.querySelector('.prog-list');
+  if(tEl&&tv) tEl.textContent=tv;
+  if(lEl&&iv){var lines=iv.split('\n').filter(function(l){return l.trim();});lEl.innerHTML=lines.map(function(l){return '<li>'+l.trim()+'</li>';}).join('');}
+  var sel=document.getElementById('progSelect');
+  if(sel.options[idx]&&tv) sel.options[idx].text='Pilier '+String(idx+1).padStart(2,'0')+' - '+tv;
+  flash(document.querySelector('#tab-prog .aab'));
+  toast('Pilier mis \u00e0 jour : '+tv);
+}
+
+/* ── PROPOSITIONS ─────────────────────────────────────────── */
+function filterProps(status, btn) {
+  document.querySelectorAll('.fbtn').forEach(function(b){b.classList.remove('on');});
+  if(btn) btn.classList.add('on');
+  renderProps(status);
+}
+function renderProps(filterStatus) {
+  var list=document.getElementById('propsList');
+  var empty=document.getElementById('propsEmpty');
+  if(!list) return;
+  list.querySelectorAll('.prop-card').forEach(function(c){c.remove();});
+  var filtered=filterStatus==='all'?propositions:propositions.filter(function(p){return p.status===filterStatus;});
+  if(filtered.length===0){if(empty) empty.style.display='block';return;}
+  if(empty) empty.style.display='none';
+  var labels={'approuvee':'Approuv\u00e9e','en-cours':'En cours','en-attente':'En attente','rejetee':'Rejet\u00e9e'};
+  filtered.forEach(function(p){
+    var card=document.createElement('div');
+    card.className='prop-card rev'; card.dataset.status=p.status;
+    card.innerHTML='<div class="prop-top"><div class="prop-meta">'+
+      (p.cat?'<span class="prop-cat">'+p.cat+'</span>':'')+
+      (p.date?'<span class="prop-date">'+p.date+'</span>':'')+
+      '</div><span class="prop-status '+p.status+'">'+(labels[p.status]||p.status)+'</span></div>'+
+      '<div class="prop-title">'+(p.title||'Sans titre')+'</div>'+
+      (p.text?'<div class="prop-text">'+p.text+'</div>':'');
+    list.appendChild(card);
+    setTimeout(function(){card.classList.add('vis');},50);
+  });
+  updatePropStats();
+}
+function updatePropStats() {
+  var tot=propositions.length;
+  var app=propositions.filter(function(p){return p.status==='approuvee';}).length;
+  var cou=propositions.filter(function(p){return p.status==='en-cours';}).length;
+  var rej=propositions.filter(function(p){return p.status==='rejetee';}).length;
+  var e=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v;};
+  e('psTot',tot);e('psApp',app);e('psCou',cou);e('psRej',rej);
+  renderAdminPropsList();
+}
+function addProp() {
+  var title=g('ed-lTitle');
+  if(!title){toast('Titre obligatoire');return;}
+  propositions.push({cat:g('ed-lCat'),date:g('ed-lDate'),title:title,text:g('ed-lText'),status:document.getElementById('ed-lStatus').value,id:Date.now()});
+  renderProps('all');
+  document.querySelectorAll('.fbtn').forEach(function(b,i){b.classList.toggle('on',i===0);});
+  ['ed-lCat','ed-lDate','ed-lTitle','ed-lText'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('ed-lStatus').value='en-attente';
+  flash(document.querySelector('#tab-lois .afg:nth-child(1) .aab'));
+  toast('Proposition ajout\u00e9e : '+title);
+}
+function deleteProp(id) {
+  propositions=propositions.filter(function(p){return p.id!==id;});
+  renderProps('all'); renderAdminPropsList(); toast('Proposition supprim\u00e9e');
+}
+function updatePropStatus(id,s) {
+  propositions.forEach(function(p){if(p.id===id)p.status=s;});
+  renderProps('all'); renderAdminPropsList(); toast('Statut mis \u00e0 jour');
+}
+function renderAdminPropsList() {
+  var c=document.getElementById('adminPropsList'); if(!c) return;
+  if(!propositions.length){c.innerHTML='<p style="font-size:.78rem;color:#94a3b8;font-style:italic">Aucune proposition.</p>';return;}
+  c.innerHTML=propositions.map(function(p){
+    return '<div style="background:#fff;border-radius:8px;padding:.6rem;border:1px solid #e2e8f0;display:flex;align-items:center;gap:.4rem;margin-bottom:.4rem;">'+
+      '<div style="flex:1;min-width:0;font-size:.78rem;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+p.title+'</div>'+
+      '<select onchange="updatePropStatus('+p.id+',this.value)" style="font-size:.7rem;padding:.2rem .3rem;border:1px solid #e2e8f0;border-radius:4px;cursor:pointer;flex-shrink:0;">'+
+      '<option value="en-attente"'+(p.status==='en-attente'?' selected':'')+'>Attente</option>'+
+      '<option value="en-cours"'+(p.status==='en-cours'?' selected':'')+'>En cours</option>'+
+      '<option value="approuvee"'+(p.status==='approuvee'?' selected':'')+'>OK</option>'+
+      '<option value="rejetee"'+(p.status==='rejetee'?' selected':'')+'>Rejet\u00e9e</option>'+
+      '</select>'+
+      '<button onclick="deleteProp('+p.id+')" style="background:#fee2e2;color:#dc2626;border:none;border-radius:4px;padding:.25rem .4rem;font-size:.7rem;font-weight:700;cursor:pointer;flex-shrink:0;">&#x2715;</button>'+
+    '</div>';
+  }).join('');
+}
+
+/* ==============================================================
+   SYSTEME ADHERENTS V2
+============================================================== */
+var adherents = [];
+var currentMember = null;
+var memberCounter = 0;
+
+/* ── TAB SWITCHER ── */
+function switchAdhTab(name) {
+  document.querySelectorAll('.adh-tab').forEach(function(b){ b.classList.remove('on'); });
+  document.querySelectorAll('.adh-panel').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.adh-tab').forEach(function(b){
+    if (b.getAttribute('onclick') && b.getAttribute('onclick').indexOf("'"+name+"'") >= 0) b.classList.add('on');
+  });
+  var panel = document.getElementById('adh-' + name);
+  if (panel) panel.classList.add('on');
+}
+
+/* ── INTEREST TOGGLE ── */
+function toggleInterest(item) {
+  var cb = item.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  item.classList.toggle('selected', cb.checked);
+}
+
+/* ── CHAR COUNTER ── */
+function updateCharCount(textarea, counterId, minLen) {
+  var len = textarea.value.length;
+  var el = document.getElementById(counterId);
+  if (!el) return;
+  el.textContent = len + ' caract\u00e8res';
+  el.className = 'char-counter' + (len >= minLen ? ' ok' : len > minLen * 0.7 ? ' warn' : '');
+}
+
+/* ── DRAFT ── */
+var draft = {};
+function saveDraft() {
+  draft = {
+    fname: g('su-fname'), lname: g('su-lname'), pseudo: g('su-pseudo'),
+    phone: g('su-phone'), job: g('su-job'), discord: g('su-discord'),
+    motiv: document.getElementById('su-motiv').value,
+    exp: document.getElementById('su-exp').value
+  };
+  var ind = document.getElementById('draftSaved');
+  if (ind) { ind.classList.add('show'); setTimeout(function(){ ind.classList.remove('show'); }, 3000); }
+  toast('Brouillon sauvegard\u00e9');
+}
+function clearForm() {
+  if (!confirm('Effacer tous les champs du formulaire ?')) return;
+  document.getElementById('signupForm').reset();
+  document.querySelectorAll('.checkbox-item').forEach(function(i){ i.classList.remove('selected'); });
+  document.getElementById('motivCount').textContent = '0 caract\u00e8res';
+  document.getElementById('motivCount').className = 'char-counter';
+  draft = {};
+  toast('Formulaire effac\u00e9');
+}
+
+/* ── HELPERS ── */
+function genMemberNum() {
+  memberCounter++;
+  var d = new Date();
+  return 'PD-' + d.getFullYear() + '-' + String(memberCounter).padStart(4,'0');
+}
+function todayStr() {
+  var d = new Date();
+  var months = ['Jan.','F\u00e9v.','Mars','Avr.','Mai','Juin','Juil.','Ao\u00fbt','Sep.','Oct.','Nov.','D\u00e9c.'];
+  return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+}
+function updateMemberCount() {
+  var count = adherents.filter(function(a){ return a.active; }).length;
+  var el = document.getElementById('statMembers');
+  if (el) {
+    el.textContent = count;
+    el.classList.remove('count-pop');
+    void el.offsetWidth;
+    el.classList.add('count-pop');
+  }
+  var adEl = document.getElementById('adminAdhCount');
+  if (adEl) adEl.textContent = count;
+}
+function getSelectedInterests() {
+  var items = document.querySelectorAll('.checkbox-item.selected input');
+  return Array.from(items).map(function(i){ return i.value; });
+}
+
+/* ── SIGNUP ── */
+function doSignup(e) {
+  e.preventDefault();
+  var fname   = g('su-fname');
+  var lname   = g('su-lname');
+  var pseudo  = g('su-pseudo').toLowerCase();
+  var pass    = document.getElementById('su-pass').value;
+  var phone   = g('su-phone');
+  var job     = g('su-job');
+  var discord = g('su-discord');
+  var motiv   = document.getElementById('su-motiv').value.trim();
+  var exp     = document.getElementById('su-exp').value.trim();
+  var interests = getSelectedInterests();
+  var errEl   = document.getElementById('signupErr');
+
+  // Validation
+  if (motiv.length < 100) {
+    errEl.textContent = 'Votre motivation doit faire au moins 100 caract\u00e8res (' + motiv.length + '/100).';
+    errEl.style.display = 'block'; return;
+  }
+  var exists = adherents.some(function(a){ return a.pseudo === pseudo; });
+  if (exists) {
+    errEl.textContent = 'Ce pseudo est d\u00e9j\u00e0 utilis\u00e9. Choisissez-en un autre.';
+    errEl.style.display = 'block'; return;
+  }
+  errEl.style.display = 'none';
+
+  var member = {
+    id: Date.now(), fname: fname, lname: lname,
+    fullname: fname + ' ' + lname,
+    pseudo: pseudo, pass: pass,
+    phone: phone, job: job, discord: discord,
+    motiv: motiv, exp: exp, interests: interests,
+    num: genMemberNum(), since: todayStr(),
+    role: 'Membre', active: true, photo: null
+  };
+  adherents.push(member);
+  updateMemberCount();
+  renderAdminAdherents();
+
+  // Update steps UI
+  document.getElementById('step1').classList.add('done');
+  document.getElementById('step1').classList.remove('active');
+  document.getElementById('step2').classList.add('active');
+
+  toast('\uD83C\uDF89 ' + fname + ' ' + lname + ' a rejoint le Parti D\u00e9mocrate !');
+  currentMember = member;
+  showMemberCard(member);
+  switchAdhTab('connexion');
+  document.getElementById('signupForm').reset();
+  document.querySelectorAll('.checkbox-item').forEach(function(i){ i.classList.remove('selected'); });
+  document.getElementById('motivCount').textContent = '0 caract\u00e8res';
+}
+
+/* ── LOGIN ── */
+function doMemberLogin() {
+  var pseudo = document.getElementById('li-pseudo').value.trim().toLowerCase();
+  var pass   = document.getElementById('li-pass').value;
+  var errEl  = document.getElementById('liErr');
+  var member = adherents.find(function(a){ return a.pseudo===pseudo && a.pass===pass && a.active; });
+  if (member) {
+    currentMember = member; errEl.style.display = 'none';
+    document.getElementById('li-pseudo').value = '';
+    document.getElementById('li-pass').value   = '';
+    showMemberCard(member);
+    toast('Bienvenue ' + member.fname + ' !');
+  } else {
+    errEl.style.display = 'block';
+    document.getElementById('li-pass').value = '';
+  }
+}
+
+/* ── SHOW CARD ── */
+function showMemberCard(m) {
+  document.getElementById('loginBox').style.display = 'none';
+  var view = document.getElementById('memberCardView');
+  view.style.display = 'block';
+
+  document.getElementById('mc-fullname').textContent = m.fullname;
+  document.getElementById('mc-role').textContent     = m.role;
+  document.getElementById('mc-num').textContent      = 'N\u00b0 ' + m.num;
+  document.getElementById('mc-phone').textContent    = m.phone    || '\u2014';
+  document.getElementById('mc-job').textContent      = m.job      || '\u2014';
+  document.getElementById('mc-since').textContent    = m.since;
+  document.getElementById('mc-discord').textContent  = m.discord  || '\u2014';
+
+  // Interests
+  var intEl = document.getElementById('mc-interests');
+  if (intEl) {
+    if (m.interests && m.interests.length) {
+      intEl.innerHTML = m.interests.map(function(i){
+        return '<span class="mc-int-tag">' + i + '</span>';
+      }).join('');
+    } else {
+      intEl.innerHTML = '<span style="font-size:.82rem;color:var(--g-mid)">Aucun renseign\u00e9</span>';
+    }
+  }
+
+  // Photo
+  var initEl  = document.getElementById('mcardInit');
+  var photoEl = document.getElementById('mcardPhoto');
+  if (m.photo) {
+    photoEl.src = m.photo; photoEl.style.display = 'block'; initEl.style.display = 'none';
+  } else {
+    initEl.textContent = (m.fname[0] + (m.lname[0]||'')).toUpperCase();
+    initEl.style.display = 'block'; photoEl.style.display = 'none';
+  }
+}
+
+/* ── LOGOUT ── */
+function doMemberLogout() {
+  currentMember = null;
+  document.getElementById('loginBox').style.display = 'block';
+  document.getElementById('memberCardView').style.display = 'none';
+  toast('D\u00e9connect\u00e9');
+}
+
+/* ── QUIT ── */
+function confirmQuit() {
+  if (!currentMember) return;
+  if (!confirm('Voulez-vous vraiment quitter le Parti D\u00e9mocrate ? Cette action est irr\u00e9versible.')) return;
+  var name = currentMember.fname;
+  adherents.forEach(function(a){ if(a.id===currentMember.id) a.active=false; });
+  updateMemberCount(); renderAdminAdherents();
+  doMemberLogout();
+  toast(name + ' a quitt\u00e9 le Parti D\u00e9mocrate.');
+}
+
+/* ── PHOTO ── */
+function triggerPhotoUpload() { document.getElementById('photoFileInput').click(); }
+function handlePhotoUpload(e) {
+  var file = e.target.files[0];
+  if (!file || !currentMember) return;
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    currentMember.photo = ev.target.result;
+    var photoEl = document.getElementById('mcardPhoto');
+    var initEl  = document.getElementById('mcardInit');
+    photoEl.src = ev.target.result; photoEl.style.display='block'; initEl.style.display='none';
+    renderAdminAdherents();
+    toast('Photo mise \u00e0 jour !');
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ── DOWNLOAD CARD ── */
+function downloadCard() {
+  if (!currentMember) return;
+  var m = currentMember;
+  var photoHTML = m.photo
+    ? '<img src="'+m.photo+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">'
+    : '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:2rem;font-weight:900;color:white">'+(m.fname[0]+(m.lname[0]||'')).toUpperCase()+'</div>';
+  var intHTML = (m.interests && m.interests.length)
+    ? m.interests.map(function(i){ return '<span style="font-size:.62rem;font-weight:700;padding:.2rem .55rem;border-radius:100px;background:#e8f2fc;color:#0057b8;letter-spacing:.04em;text-transform:uppercase;margin:.15rem .15rem 0 0;display:inline-block">'+i+'</span>'; }).join('')
+    : '<span style="font-size:.78rem;color:#94a3b8">\u2014</span>';
+
+  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Carte Membre \u2014 '+m.fullname+'</title>'+
+  '<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#f0f4f8;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:"Helvetica Neue",sans-serif;padding:1.5rem}'+
+  '.card{width:420px;background:white;border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.18)}'+
+  '.ch{background:linear-gradient(135deg,#0a1f44,#0d3060);padding:1.5rem;display:flex;align-items:center;gap:1.25rem;position:relative}'+
+  '.ch::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0057b8 33.3%,white 33.3% 66.6%,#b22234 66.6%)}'+
+  '.av{width:78px;height:78px;border-radius:50%;border:3px solid #c9a227;overflow:hidden;background:linear-gradient(135deg,#1a3a6b,#0057b8);flex-shrink:0;display:flex;align-items:center;justify-content:center}'+
+  '.ci .logo{font-size:.65rem;color:#c9a227;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}'+
+  '.ci h2{font-family:Georgia,serif;font-size:1.2rem;font-weight:900;color:white;margin-bottom:.15rem}'+
+  '.ci .ro{font-size:.7rem;font-weight:700;color:#c9a227;letter-spacing:.08em;text-transform:uppercase}'+
+  '.ci .nu{font-size:.62rem;color:rgba(255,255,255,.4);margin-top:.3rem;font-family:monospace}'+
+  '.cb{padding:1.25rem}'+
+  '.st{display:inline-flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;padding:.25rem .75rem;border-radius:100px;background:#dcfce7;color:#16a34a;margin-bottom:1rem}'+
+  '.st::before{content:"";width:5px;height:5px;border-radius:50%;background:#16a34a;display:inline-block}'+
+  '.gr{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.75rem}'+
+  '.fi label{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8;display:block;margin-bottom:.15rem}'+
+  '.fi span{font-size:.85rem;font-weight:600;color:#1e293b}'+
+  '.fo{text-align:center;padding:.65rem;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:.62rem;color:#94a3b8}'+
+  '@media print{body{background:white;padding:0}.card{box-shadow:none;width:100%;max-width:420px}}</style></head><body>'+
+  '<div class="card">'+
+    '<div class="ch"><div class="av">'+photoHTML+'</div><div class="ci">'+
+      '<div class="logo">&#9733; PARTI D&Eacute;MOCRATE LOS SANTOS</div>'+
+      '<h2>'+m.fullname+'</h2><div class="ro">'+m.role+'</div><div class="nu">N&deg; '+m.num+'</div>'+
+    '</div></div>'+
+    '<div class="cb"><div class="st">Membre Actif</div>'+
+      '<div class="gr">'+
+        '<div class="fi"><label>T&eacute;l&eacute;phone RP</label><span>'+(m.phone||'&mdash;')+'</span></div>'+
+        '<div class="fi"><label>Profession</label><span>'+(m.job||'&mdash;')+'</span></div>'+
+        '<div class="fi"><label>Membre depuis</label><span>'+m.since+'</span></div>'+
+        '<div class="fi"><label>Discord</label><span>'+(m.discord||'&mdash;')+'</span></div>'+
+      '</div>'+
+      '<div class="fi" style="margin-bottom:.5rem"><label>Centres d\'int&eacute;r&ecirc;t</label>'+intHTML+'</div>'+
+    '</div>'+
+    '<div class="fo">Carte Officielle &mdash; Parti D&eacute;mocrate de Los Santos &mdash; Serveur GTA RP</div>'+
+  '</div>'+
+  '<script>window.onload=function(){window.print()}<\/script></body></html>';
+
+  var w = window.open('','_blank');
+  if (w) { w.document.write(html); w.document.close(); }
+  toast('Carte ouverte \u2014 Imprimer ou sauvegarder en PDF');
+}
+
+/* ── ADMIN ADHERENTS ── */
+function renderAdminAdherents() {
+  var c = document.getElementById('adminAdhList');
+  if (!c) return;
+  if (!adherents.length) {
+    c.innerHTML = '<p style="font-size:.78rem;color:#94a3b8;font-style:italic">Aucun adh\u00e9rent pour l\'instant.</p>';
+    return;
+  }
+  c.innerHTML = adherents.map(function(m) {
+    var initials = (m.fname[0]+(m.lname[0]||'')).toUpperCase();
+    var avHTML = m.photo ? '<img src="'+m.photo+'" style="width:100%;height:100%;object-fit:cover;">' : initials;
+    return '<div class="adh-list-item">'+
+      '<div class="adh-list-avatar">'+avHTML+'</div>'+
+      '<div class="adh-list-info">'+
+        '<div class="adh-list-name">'+m.fullname+' <span style="font-weight:400;color:var(--g-mid)">@'+m.pseudo+'</span></div>'+
+        '<div class="adh-list-meta">'+m.since+(m.phone?' &bull; '+m.phone:'')+' &bull; '+(m.active?'<span style="color:#16a34a">Actif</span>':'<span style="color:#dc2626">Inactif</span>')+'</div>'+
+        (m.interests&&m.interests.length?'<div style="font-size:.68rem;color:var(--g-mid);margin-top:.15rem">'+m.interests.join(' &bull; ')+'</div>':'')+
+      '</div>'+
+      (m.active?'<button onclick="adminKick('+m.id+')" style="font-size:.68rem;padding:.25rem .5rem;background:#fee2e2;color:#dc2626;border:none;border-radius:4px;cursor:pointer;font-weight:700;flex-shrink:0">Exclure</button>':'')+
+    '</div>';
+  }).join('');
+}
+function adminKick(id) {
+  if (!confirm('Exclure ce membre du Parti D\u00e9mocrate ?')) return;
+  adherents.forEach(function(a){ if(a.id===id) a.active=false; });
+  updateMemberCount(); renderAdminAdherents(); toast('Membre exclu');
+}
+</script>
+</body>
+</html>
