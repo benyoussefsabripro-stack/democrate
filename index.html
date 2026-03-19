@@ -1292,6 +1292,19 @@ footer{background:var(--blue-deep);color:var(--white)}
 var ADMIN_U = 'd\u00e9mocrate';
 var ADMIN_P = 'Nardo';
 var isAdmin = false;
+
+/* ── WEBHOOKS DISCORD ─────────────────────────────────────── */
+var WEBHOOK_ADHERENTS    = ''; // Coller ici l'URL webhook pour les adhérents
+var WEBHOOK_PROPOSITIONS = ''; // Coller ici l'URL webhook pour les propositions
+
+function sendToDiscord(url, embed) {
+  if (!url) return;
+  fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ embeds: [embed] })
+  }).catch(function(){});
+}
 var propositions = [];
 
 /* ── PAGE ROUTER ──────────────────────────────────────────── */
@@ -1360,6 +1373,22 @@ if (cf) cf.addEventListener('submit', function(e) {
 var citF = document.getElementById('citizenForm');
 if (citF) citF.addEventListener('submit', function(e) {
   e.preventDefault();
+  var els = citF.elements;
+  var nomRP  = els[0] ? els[0].value.trim() : '\u2014';
+  var cat    = els[1] ? els[1].value.trim() : '\u2014';
+  var titre  = els[2] ? els[2].value.trim() : '\u2014';
+  var detail = els[3] ? els[3].value.trim() : '\u2014';
+  sendToDiscord(WEBHOOK_PROPOSITIONS, {
+    title: '\uD83D\uDCCB Nouvelle proposition citoyenne',
+    color: 0xb22234,
+    fields: [
+      { name: 'Citoyen', value: nomRP, inline: true },
+      { name: 'Cat\u00e9gorie', value: cat || '\u2014', inline: true },
+      { name: 'Titre', value: titre },
+      { name: 'D\u00e9tail', value: detail.length > 500 ? detail.substring(0, 500) + '...' : detail }
+    ],
+    footer: { text: 'Parti D\u00e9mocrate Los Santos' }
+  });
   var b = citF.querySelector('button[type="submit"]');
   var o = b.textContent; b.textContent='Envoy\u00e9 !'; b.style.background='#22c55e'; b.disabled=true;
   setTimeout(function(){ b.textContent=o; b.style.background=''; b.disabled=false; citF.reset(); }, 3000);
@@ -1883,6 +1912,21 @@ function doSignup(e) {
   adherents.push(member);
   updateMemberCount();
   renderAdminAdherents();
+  sendToDiscord(WEBHOOK_ADHERENTS, {
+    title: '\uD83C\uDF89 Nouvel adh\u00e9rent \u2014 Parti D\u00e9mocrate',
+    color: 0x0057b8,
+    fields: [
+      { name: 'Nom complet', value: member.fullname, inline: true },
+      { name: 'Pseudo', value: member.pseudo, inline: true },
+      { name: 'M\u00e9tier', value: member.job || '\u2014', inline: true },
+      { name: 'T\u00e9l\u00e9phone', value: member.phone || '\u2014', inline: true },
+      { name: 'Discord', value: member.discord || '\u2014', inline: true },
+      { name: 'N\u00b0 Membre', value: member.num, inline: true },
+      { name: 'Motivation', value: member.motiv.length > 300 ? member.motiv.substring(0, 300) + '...' : member.motiv },
+      { name: 'Exp\u00e9rience RP', value: member.exp || '\u2014' }
+    ],
+    footer: { text: 'Parti D\u00e9mocrate Los Santos \u2022 ' + member.since }
+  });
 
   // Update steps UI
   document.getElementById('step1').classList.add('done');
